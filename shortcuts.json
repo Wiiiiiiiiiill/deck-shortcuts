@@ -387,8 +387,8 @@
     {
       "action": "IncreaseMargin",
       "key": {
-        "default": "Alt+Shift++",
-        "windows": "Alt+Shift++",
+        "default": "Alt+Shift+0",
+        "windows": "Alt+Shift+0",
         "mac": "Ctrl+Command+0"
       }
     },

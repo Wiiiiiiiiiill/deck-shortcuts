@@ -103,6 +103,12 @@ button.plain {
 button.plain:hover { background: var(--row-hover); }
 
 .diag summary { cursor: pointer; color: var(--muted); }
+.keycheck { margin-top: 12px; }
+.keycheck .plain { margin: 4px 0; }
+.report {
+  width: 100%; font: 11px/1.35 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: var(--fg); background: var(--kbd-bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px;
+}
 .diag dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 8px 0 0; font-size: 12px; }
 .diag dt { color: var(--muted); }
 .diag dd { margin: 0; }

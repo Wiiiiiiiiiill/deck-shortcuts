@@ -34,9 +34,16 @@
 
   <main id="sheet" class="sheet"></main>
 
-  <details class="diag">
+  <details class="diag" id="diag-box">
     <summary>Diagnostics</summary>
     <dl id="diag"></dl>
+    <div class="keycheck">
+      <div class="setting-label">Keyboard shortcuts</div>
+      <p class="hint" id="keys-summary">Checking which keys PowerPoint has registered…</p>
+      <button type="button" class="plain" id="test-keys">Test every key</button>
+      <p class="hint">Asks PowerPoint to register each key on its own and lists the ones it refuses, with its reason. Copy the report below if you need help.</p>
+      <textarea id="keys-report" class="report" readonly rows="8" hidden></textarea>
+    </div>
   </details>
 </body>
 </html>

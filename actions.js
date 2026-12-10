@@ -62,7 +62,7 @@
     a("TogglePlaceholders", G_TOOLS, "Toggle placeholders", "Ctrl+Alt+Shift+P", "Ctrl+Command+P", "Hide empty placeholders (title, subtitle...) on all slides; press again to show them.", { winExtra: true }),
     a("DeleteObjects",      G_TOOLS, "Delete objects",      "Ctrl+Alt+Shift+O", "Ctrl+Command+O", "Delete the selected object and every identical copy (same type, position, size and text) on other slides.", { winExtra: true }),
 
-    a("IncreaseMargin", G_TEXT, "Increase margin",    "Alt+Shift++", "Ctrl+Command+0", "Add 0.1 cm to all four text margins of the selected text boxes."),
+    a("IncreaseMargin", G_TEXT, "Increase margin",    "Alt+Shift+0", "Ctrl+Command+0", "Add 0.1 cm to all four text margins of the selected text boxes."),
     a("DecreaseMargin", G_TEXT, "Decrease margin",    "Alt+Shift+-", "Ctrl+Command+9", "Take 0.1 cm off all four text margins (down to zero)."),
     a("SplitTextbox",   G_TEXT, "Split text box",     "Ctrl+Alt+J",  "Ctrl+Command+J", "Split the selected text box into one text box per paragraph."),
     a("SwapContrast",   G_TEXT, "Swap contrast",      "Alt+Shift+O", "Command+Shift+O", "Switch dark text to white and light text to black."),

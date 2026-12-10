@@ -80,8 +80,90 @@
     add("PowerPointApi 1.8", has("PowerPointApi", "1.8") + " (groups, slide size)");
     add("PowerPointApi 1.10", has("PowerPointApi", "1.10") + " (placeholders)");
     add("SharedRuntime 1.1", has("SharedRuntime", "1.1") + " (shortcuts)");
+    add("KeyboardShortcuts 1.1", has("KeyboardShortcuts", "1.1") + " (key check)");
     add("Alignment mode", Core.state.mode);
     $("diag").innerHTML = rows.join("");
+  }
+
+  // ---- keyboard check -----------------------------------------------------------
+
+  function keyedActions() {
+    return Defs.ACTIONS.filter(function (a) { return platform === "mac" ? a.mac : a.win; });
+  }
+  function keyOf(a) { return platform === "mac" ? a.mac : a.win; }
+  function canCheckKeys() {
+    try { return !!(Office.actions && Office.actions.getShortcuts) && Office.context.requirements.isSetSupported("KeyboardShortcuts", "1.1"); }
+    catch (e) { return false; }
+  }
+  function errText(e) { return e ? ((e.code ? e.code + ": " : "") + (e.message || String(e))) : "unknown error"; }
+
+  // What PowerPoint has registered right now.
+  function registered() {
+    return Office.actions.getShortcuts().then(function (map) {
+      map = map || {};
+      var want = keyedActions();
+      var ok = want.filter(function (a) { return map[a.id]; });
+      return { map: map, ok: ok.length, total: want.length };
+    });
+  }
+
+  function summarize() {
+    if (!canCheckKeys()) {
+      $("keys-summary").textContent = "This PowerPoint can't report its add-in keys (KeyboardShortcuts 1.1 missing). " +
+        "Add-in keys need PowerPoint for Mac 16.105.2 or later; your version is listed above.";
+      $("test-keys").disabled = true;
+      return Promise.resolve(null);
+    }
+    return registered().then(function (r) {
+      $("keys-summary").textContent = "PowerPoint has registered " + r.ok + " of " + r.total + " keys.";
+      if (r.ok < r.total) {
+        setStatus({ text: "Only " + r.ok + " of " + r.total + " keyboard shortcuts are registered. See Diagnostics → Test every key.", level: "warn" });
+        $("diag-box").open = true;
+        diagnostics();
+      }
+      return r;
+    }, function (e) {
+      $("keys-summary").textContent = "PowerPoint didn't return its keys: " + errText(e);
+      return null;
+    });
+  }
+
+  // Registers each key on its own so one bad key can't hide the others.
+  function testKeys() {
+    var btn = $("test-keys");
+    btn.disabled = true;
+    btn.textContent = "Testing…";
+    var lines = [];
+    var version = (Office.context && Office.context.diagnostics && Office.context.diagnostics.version) || "?";
+    lines.push("Deck Shortcuts key check — PowerPoint " + version + " on " + platform);
+    var refused = 0;
+    var chain = registered().then(function (r) {
+      lines.push("Registered before the test: " + r.ok + " of " + r.total);
+    }, function (e) { lines.push("getShortcuts failed: " + errText(e)); });
+    keyedActions().forEach(function (a) {
+      chain = chain.then(function () {
+        var m = {}; m[a.id] = keyOf(a);
+        return Office.actions.replaceShortcuts(m).then(function () {
+          lines.push("ok       " + a.id + "  " + keyOf(a));
+        }, function (e) {
+          refused++;
+          lines.push("REFUSED  " + a.id + "  " + keyOf(a) + "  → " + errText(e));
+        });
+      });
+    });
+    return chain.then(function () { return registered(); }).then(function (r) {
+      lines.push("Registered after the test: " + r.ok + " of " + r.total);
+      setStatus(refused
+        ? { text: refused + " key(s) refused by PowerPoint; the others are now registered. Details in Diagnostics.", level: "warn" }
+        : { text: "All " + r.total + " keys accepted and registered. Click on the slide, then try one.", level: "ok" });
+      $("keys-summary").textContent = "PowerPoint has registered " + r.ok + " of " + r.total + " keys.";
+    }, function (e) { lines.push("getShortcuts failed: " + errText(e)); }).then(function () {
+      var ta = $("keys-report");
+      ta.value = lines.join("\n");
+      ta.hidden = false;
+      btn.disabled = false;
+      btn.textContent = "Test every key";
+    });
   }
 
   function wire() {
@@ -94,6 +176,8 @@
     });
     $("search").addEventListener("input", filter);
     document.querySelector(".diag").addEventListener("toggle", diagnostics);
+    $("test-keys").addEventListener("click", testKeys);
+    $("keys-report").addEventListener("focus", function () { this.select(); });
     Core.onMessage(setStatus);
   }
 
@@ -108,6 +192,7 @@
     }
     renderSheet();
     renderMode();
+    if (info && info.host) summarize();
   });
 
   wire();
