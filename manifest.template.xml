@@ -10,7 +10,7 @@
   <ProviderName>Deck Shortcuts</ProviderName>
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="Deck Shortcuts"/>
-  <Description DefaultValue="Consulting-style keyboard shortcuts for PowerPoint, on the same keys as Formato's list: align, distribute, resize, insert elements, text tools and more."/>
+  <Description DefaultValue="Consulting-style keyboard shortcuts for PowerPoint: align, distribute, resize, insert elements, text tools and more."/>
   <IconUrl DefaultValue="{{BASE_URL}}icons/logo-32.png"/>
   <HighResolutionIconUrl DefaultValue="{{BASE_URL}}icons/logo-64.png"/>
   <SupportUrl DefaultValue="{{BASE_URL}}index.html"/>

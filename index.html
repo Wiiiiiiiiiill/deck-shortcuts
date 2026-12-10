@@ -39,7 +39,7 @@
 <body>
 <main>
   <h1><img src="icons/logo-64.png" alt="" />Deck Shortcuts</h1>
-  <p class="lead">Keyboard shortcuts for PowerPoint for Mac, on the same keys as Formato's published list (not affiliated with Formato): align, distribute, resize, insert elements, text tools and more.</p>
+  <p class="lead">Keyboard shortcuts for PowerPoint for Mac: align, distribute, resize, insert elements, text tools and more.</p>
 
   <section class="install">
     <h2>Install on your Mac</h2>
@@ -75,11 +75,11 @@
     var html = D.GROUPS.map(function (g) {
       function k(key, p) { return key ? "<kbd>" + D.display(key, p) + "</kbd>" : "ribbon"; }
       var rows = D.ACTIONS.filter(function (a) { return a.group === g; }).map(function (a) {
-        return "<tr><td>" + a.label + "</td><td>" + k(a.mac, "mac") + "</td><td>" + k(a.win, "win") + (a.winExtra ? " †" : "") + "</td></tr>";
+        return "<tr><td>" + a.label + "</td><td>" + k(a.mac, "mac") + "</td><td>" + k(a.win, "win") + "" + "</td></tr>";
       }).join("");
-      var title = g === "Extras" ? "Extras (not in Formato)" : g;
+      var title = g;
       return "<h2>" + title + "</h2><table><tr><th></th><th>Mac</th><th>Windows</th></tr>" + rows + "</table>";
-    }).join("") + "<p class='note'>† Formato has this on its toolbar only on Windows; the Windows key is this add-in's own.</p>";
+    }).join("");
     document.getElementById("sheet").innerHTML = html;
 
     // The install command points at this site, wherever it's hosted.

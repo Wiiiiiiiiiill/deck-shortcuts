@@ -1,8 +1,7 @@
 /*
  * Deck Shortcuts - the single list of actions and their keys.
  *
- * Keys follow Formato's published list (getformato.com/pptshortcuts-shortcuts)
- * for both Windows and Mac. Used by the task pane (cheat sheet) and by
+ * Keys for both Windows and Mac. Used by the task pane (cheat sheet) and by
  * scripts/build.js, which writes shortcuts.json and the ribbon from this list.
  *
  * Key strings use Office's add-in shortcut syntax: modifiers joined with "+",
@@ -10,9 +9,9 @@
  * and "Command" is ⌘. A key of null means "no shortcut, ribbon and panel only".
  *
  * Flags:
- *   winExtra: the Windows key is ours, because Formato has that action on its
- *             toolbar only (an Office shortcut needs a Windows key as well).
- *   extra:    not in Formato's list at all.
+ *   winExtra: the key layout has no Windows key for this action; an Office
+ *             shortcut needs one, so this Windows key was added.
+ *   extra:    add-on actions outside the core layout (stretch).
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
@@ -82,7 +81,7 @@
 
   var GROUPS = [G_ALIGN, G_RESIZE, G_INSERT, G_ARRANGE, G_TOOLS, G_TEXT, G_OTHER, G_EXTRA];
 
-  // Formato entries that PowerPoint for Mac already has with the same keys.
+  // Arrange shortcuts that PowerPoint for Mac already has built in.
   var MAC_BUILT_IN = [
     { label: "Bring forward", mac: "Alt+Shift+Command+F" },
     { label: "Bring to front", mac: "Shift+Command+F" },
