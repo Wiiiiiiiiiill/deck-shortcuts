@@ -8,7 +8,10 @@
 #   2. saves it as %LOCALAPPDATA%\DeckShortcuts\deck-shortcuts.xml,
 #   3. registers that file for this Windows user only, under
 #      HKCU\Software\Microsoft\Office\16.0\WEF\Developer
-#      (the same registration Microsoft's add-in developer tools use).
+#      (the same registration Microsoft's add-in developer tools use),
+#   4. opens a small setup presentation that embeds the add-in. PowerPoint
+#      only loads a registered add-in once a presentation asks for it; after
+#      that the Shortcuts tab stays. (Microsoft's sideload tool does the same.)
 # No admin rights needed. Nothing else changes. Remove it with uninstall.ps1.
 # This file is plain ASCII on purpose, so any text decoding runs it correctly.
 
@@ -53,17 +56,35 @@
   if (-not (Test-Path $key)) { New-Item -Path $key -Force | Out-Null }
   New-ItemProperty -Path $key -Name $AddinId -Value $file -PropertyType String -Force | Out-Null
 
+  # The setup presentation makes PowerPoint load the add-in the first time.
+  $setup = Join-Path $dir 'deck-shortcuts-setup.pptx'
+  $haveSetup = $true
+  try {
+    (New-Object Net.WebClient).DownloadFile($base + 'deck-shortcuts-setup.pptx', $setup)
+  } catch {
+    $haveSetup = $false
+    Write-Host "Couldn't download the setup presentation: $($_.Exception.Message)" -ForegroundColor Yellow
+  }
+
   Write-Host ''
   Write-Host 'Installed.' -ForegroundColor Green
   Write-Host ''
-  Write-Host 'Next:'
-  if (Get-Process POWERPNT -ErrorAction SilentlyContinue) {
-    Write-Host '  1. Close PowerPoint completely and open it again.'
-  } else {
-    Write-Host '  1. Open PowerPoint.'
+  if (-not $haveSetup) {
+    Write-Host 'Run the command again to finish, or ask whoever shared the add-in.'
+    return
   }
-  Write-Host "  2. Open a presentation. A 'Shortcuts' tab appears (if not: Home > Add-ins > Deck Shortcuts)."
-  Write-Host '  3. Press Ctrl+Alt+Q for the shortcut list.'
+  if (Get-Process POWERPNT -ErrorAction SilentlyContinue) {
+    Write-Host 'PowerPoint is open. Save your work and close PowerPoint completely, then press Enter here.' -ForegroundColor Yellow
+    [void](Read-Host)
+  }
+  Write-Host 'Opening the setup presentation in PowerPoint...'
+  Start-Process -FilePath $setup
   Write-Host ''
+  Write-Host 'Next:'
+  Write-Host '  1. PowerPoint opens "Deck Shortcuts is installed" with the add-in panel. If it asks, allow the add-in.'
+  Write-Host "  2. The 'Shortcuts' tab is now in the ribbon. Close the setup presentation without saving."
+  Write-Host '  3. Press Ctrl+Alt+Q in any presentation for the shortcut list.'
+  Write-Host ''
+  Write-Host "If PowerPoint didn't open, open this file yourself: $setup"
   Write-Host 'The keyboard shortcuts need PowerPoint (Microsoft 365) Version 2601 or later: File > Account > About PowerPoint.'
 }

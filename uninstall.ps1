@@ -18,6 +18,15 @@
     $removed = $true
   }
 
+  # Office keeps a copy of add-ins it has loaded; clear it so the tab goes away.
+  # (Microsoft's documented cache folder; only while no Office app is running.)
+  $cache = Join-Path $env:LOCALAPPDATA 'Microsoft\Office\16.0\Wef'
+  if (Get-Process POWERPNT, WINWORD, EXCEL -ErrorAction SilentlyContinue) {
+    Write-Host 'Close PowerPoint, Word and Excel, then run this again to also clear the Office add-in cache.' -ForegroundColor Yellow
+  } elseif (Test-Path $cache) {
+    Get-ChildItem -Path $cache -Force | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+  }
+
   if ($removed) {
     Write-Host 'Deck Shortcuts removed. Close PowerPoint completely and reopen it to finish.' -ForegroundColor Green
   } else {
