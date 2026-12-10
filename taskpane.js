@@ -85,7 +85,7 @@
     $("diag").innerHTML = rows.join("");
   }
 
-  // ---- keyboard check -----------------------------------------------------------
+  // ---- keyboard check (read-only) -------------------------------------------------
 
   function keyedActions() {
     return Defs.ACTIONS.filter(function (a) { return platform === "mac" ? a.mac : a.win; });
@@ -97,73 +97,127 @@
   }
   function errText(e) { return e ? ((e.code ? e.code + ": " : "") + (e.message || String(e))) : "unknown error"; }
 
-  // What PowerPoint has registered right now.
+  // PowerPoint doesn't always answer these calls; never wait more than `ms`.
+  function withTimeout(promise, ms) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { reject({ message: "PowerPoint didn't answer within " + ms / 1000 + " s" }); }, ms);
+      Promise.resolve(promise).then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+
+  // Same key regardless of modifier order, case or spelling (Cmd/Command, Option/Alt).
+  function norm(key) {
+    if (!key) return "";
+    var p = Defs.parseKey(String(key));
+    var alias = { cmd: "command", option: "alt", control: "ctrl" };
+    var mods = p.mods.map(function (m) { m = m.toLowerCase(); return alias[m] || m; }).sort();
+    return mods.join("+") + "|" + p.key.toLowerCase();
+  }
+
+  // What PowerPoint has registered right now, compared with the add-in's keys.
   function registered() {
-    return Office.actions.getShortcuts().then(function (map) {
+    return withTimeout(Office.actions.getShortcuts(), 5000).then(function (map) {
       map = map || {};
       var want = keyedActions();
-      var ok = want.filter(function (a) { return map[a.id]; });
-      return { map: map, ok: ok.length, total: want.length };
+      var res = { map: map, total: want.length, ok: [], missing: [], different: [] };
+      want.forEach(function (a) {
+        var got = map[a.id];
+        if (!got) res.missing.push(a);
+        else if (norm(got) !== norm(keyOf(a))) res.different.push({ a: a, got: got });
+        else res.ok.push(a);
+      });
+      return res;
     });
   }
 
   function summarize() {
     if (!canCheckKeys()) {
-      $("keys-summary").textContent = "This PowerPoint can't report its add-in keys (KeyboardShortcuts 1.1 missing). " +
+      $("keys-summary").textContent = "This PowerPoint can't report its add-in keys. " +
         "Add-in keys need PowerPoint for Mac 16.105.2 or later; your version is listed above.";
-      $("test-keys").disabled = true;
+      $("check-keys").disabled = true;
+      $("reset-keys").disabled = true;
       return Promise.resolve(null);
     }
     return registered().then(function (r) {
-      $("keys-summary").textContent = "PowerPoint has registered " + r.ok + " of " + r.total + " keys.";
-      if (r.ok < r.total) {
-        setStatus({ text: "Only " + r.ok + " of " + r.total + " keyboard shortcuts are registered. See Diagnostics → Test every key.", level: "warn" });
+      var active = r.ok.length + r.different.length;
+      $("keys-summary").textContent = active + " of " + r.total + " keys are active.";
+      if (active < r.total) {
+        setStatus({ text: (r.total - active) + " keyboard shortcut(s) aren't active. See Diagnostics → Check keys.", level: "warn" });
         $("diag-box").open = true;
         diagnostics();
       }
       return r;
     }, function (e) {
-      $("keys-summary").textContent = "PowerPoint didn't return its keys: " + errText(e);
+      $("keys-summary").textContent = "Couldn't read the keys from PowerPoint: " + errText(e);
       return null;
     });
   }
 
-  // Registers each key on its own so one bad key can't hide the others.
-  function testKeys() {
-    var btn = $("test-keys");
+  function label(a) { return a.label + "  " + Defs.display(keyOf(a), platform); }
+
+  // Reads PowerPoint's key list and which keys clash; changes nothing.
+  function checkKeys() {
+    var btn = $("check-keys");
     btn.disabled = true;
-    btn.textContent = "Testing…";
-    var lines = [];
+    btn.textContent = "Checking…";
     var version = (Office.context && Office.context.diagnostics && Office.context.diagnostics.version) || "?";
-    lines.push("Deck Shortcuts key check — PowerPoint " + version + " on " + platform);
-    var refused = 0;
-    var chain = registered().then(function (r) {
-      lines.push("Registered before the test: " + r.ok + " of " + r.total);
-    }, function (e) { lines.push("getShortcuts failed: " + errText(e)); });
-    keyedActions().forEach(function (a) {
-      chain = chain.then(function () {
-        var m = {}; m[a.id] = keyOf(a);
-        return Office.actions.replaceShortcuts(m).then(function () {
-          lines.push("ok       " + a.id + "  " + keyOf(a));
-        }, function (e) {
-          refused++;
-          lines.push("REFUSED  " + a.id + "  " + keyOf(a) + "  → " + errText(e));
-        });
-      });
-    });
-    return chain.then(function () { return registered(); }).then(function (r) {
-      lines.push("Registered after the test: " + r.ok + " of " + r.total);
-      setStatus(refused
-        ? { text: refused + " key(s) refused by PowerPoint; the others are now registered. Details in Diagnostics.", level: "warn" }
-        : { text: "All " + r.total + " keys accepted and registered. Click on the slide, then try one.", level: "ok" });
-      $("keys-summary").textContent = "PowerPoint has registered " + r.ok + " of " + r.total + " keys.";
-    }, function (e) { lines.push("getShortcuts failed: " + errText(e)); }).then(function () {
+    var lines = ["Deck Shortcuts key check — PowerPoint " + version + " on " + platform];
+    var level = "ok", text = "";
+    return registered().then(function (r) {
+      var active = r.ok.length + r.different.length;
+      lines.push("Active: " + active + " of " + r.total);
+      if (r.missing.length) {
+        lines.push("", "Not active (not registered, or given to PowerPoint in a clash prompt):");
+        r.missing.forEach(function (a) { lines.push("  " + label(a)); });
+      }
+      if (r.different.length) {
+        lines.push("", "Set to a different key than the add-in's:");
+        r.different.forEach(function (d) { lines.push("  " + d.a.label + "  " + Defs.display(d.got, platform) + "  (add-in: " + Defs.display(keyOf(d.a), platform) + ")"); });
+      }
+      text = active === r.total
+        ? "All " + r.total + " keys are active." + (r.different.length ? " Some use your own key; see Diagnostics." : "")
+        : (r.total - active) + " key(s) aren't active; details in Diagnostics.";
+      level = active === r.total ? "ok" : "warn";
+      if (!Office.actions.areShortcutsInUse) return;
+      var keys = keyedActions().map(keyOf);
+      return withTimeout(Office.actions.areShortcutsInUse(keys), 5000).then(function (uses) {
+        var clash = (uses || []).filter(function (u) { return u.inUse; });
+        if (clash.length) {
+          lines.push("", "Also used by PowerPoint or another add-in (PowerPoint asks once which one you want):");
+          clash.forEach(function (u) {
+            var a = keyedActions().find(function (x) { return norm(keyOf(x)) === norm(u.shortcut); });
+            lines.push("  " + Defs.display(u.shortcut, platform) + (a ? "  " + a.label : ""));
+          });
+        }
+      }, function (e) { lines.push("", "Clash check skipped: " + errText(e)); });
+    }, function (e) {
+      lines.push("Couldn't read the keys: " + errText(e));
+      text = "Couldn't read the keys from PowerPoint; see Diagnostics.";
+      level = "warn";
+    }).then(function () {
+      setStatus({ text: text, level: level });
+      $("keys-summary").textContent = lines[1] || "";
       var ta = $("keys-report");
       ta.value = lines.join("\n");
       ta.hidden = false;
       btn.disabled = false;
-      btn.textContent = "Test every key";
+      btn.textContent = "Check keys";
     });
+  }
+
+  // Drops any personal key choices so the add-in's own keys apply again.
+  // (A null key means "use the key from the add-in's shortcut list".)
+  function resetKeys() {
+    var btn = $("reset-keys");
+    btn.disabled = true;
+    var map = {};
+    keyedActions().forEach(function (a) { map[a.id] = null; });
+    return withTimeout(Office.actions.replaceShortcuts(map), 8000).then(function () {
+      setStatus({ text: "Keys reset to the add-in's defaults.", level: "ok" });
+      return summarize();
+    }, function (e) {
+      setStatus({ text: "Couldn't reset the keys: " + errText(e), level: "warn" });
+    }).then(function () { btn.disabled = false; });
   }
 
   function wire() {
@@ -176,7 +230,8 @@
     });
     $("search").addEventListener("input", filter);
     document.querySelector(".diag").addEventListener("toggle", diagnostics);
-    $("test-keys").addEventListener("click", testKeys);
+    $("check-keys").addEventListener("click", checkKeys);
+    $("reset-keys").addEventListener("click", resetKeys);
     $("keys-report").addEventListener("focus", function () { this.select(); });
     Core.onMessage(setStatus);
   }
