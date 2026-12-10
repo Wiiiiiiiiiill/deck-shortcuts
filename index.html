@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deck Shortcuts for PowerPoint</title>
+  <link rel="icon" href="icons/logo-32.png" />
+  <style>
+    :root { color-scheme: light dark; --fg:#1d1d1f; --muted:#6e6e73; --line:#e3e3e8; --bg:#fff; --accent:#2456d3; --kbd:#f4f4f6; }
+    @media (prefers-color-scheme: dark) { :root { --fg:#f2f2f4; --muted:#a1a1a6; --line:#36363a; --bg:#1c1c1e; --accent:#7fa2ff; --kbd:#2c2c30; } }
+    body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; }
+    h1 { font-size: 28px; margin: 0 0 4px; letter-spacing: -0.02em; display:flex; align-items:center; gap:12px; }
+    h1 img { width: 36px; height: 36px; }
+    .lead { color: var(--muted); margin: 0 0 28px; }
+    h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 28px 0 6px; }
+    table { width: 100%; border-collapse: collapse; }
+    td { padding: 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    td:nth-child(2), td:nth-child(3) { white-space: nowrap; text-align: right; padding-left: 16px; }
+    th { text-align: right; font-weight: 600; color: var(--muted); font-size: 12px; padding: 0 0 4px 16px; }
+    th:first-child { text-align: left; padding-left: 0; }
+    kbd { font: 13px ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--kbd); border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:1px 5px; }
+    p.note { color: var(--muted); font-size: 13px; }
+  </style>
+  <script src="actions.js"></script>
+</head>
+<body>
+<main>
+  <h1><img src="icons/logo-64.png" alt="" />Deck Shortcuts</h1>
+  <p class="lead">Keyboard shortcuts for PowerPoint, on the same keys as Formato's published list (not affiliated with Formato). This site hosts the add-in. You don't use it in the browser: install it with the Mac installer, then find it on PowerPoint's <b>Shortcuts</b> tab.</p>
+  <div id="sheet"></div>
+  <p class="note">“First selected” rule: with several shapes selected, the first one you click stays put and the others line up to it. With one shape selected, it lines up to the slide. You can switch to PowerPoint's own rule (outermost edge) in the add-in's panel.</p>
+</main>
+<script>
+  (function () {
+    var D = window.DeckActions;
+    var html = D.GROUPS.map(function (g) {
+      function k(key, p) { return key ? "<kbd>" + D.display(key, p) + "</kbd>" : "ribbon"; }
+      var rows = D.ACTIONS.filter(function (a) { return a.group === g; }).map(function (a) {
+        return "<tr><td>" + a.label + "</td><td>" + k(a.mac, "mac") + "</td><td>" + k(a.win, "win") + (a.winExtra ? " †" : "") + "</td></tr>";
+      }).join("");
+      var title = g === "Extras" ? "Extras (not in Formato)" : g;
+      return "<h2>" + title + "</h2><table><tr><th></th><th>Mac</th><th>Windows</th></tr>" + rows + "</table>";
+    }).join("") + "<p class='note'>† Formato has this on its toolbar only on Windows; the Windows key is this add-in's own.</p>";
+    document.getElementById("sheet").innerHTML = html;
+  })();
+</script>
+</body>
+</html>

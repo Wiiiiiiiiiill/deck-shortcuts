@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deck Shortcuts</title>
+  <script src="https://officeapis.public.onecdn.static.microsoft/1/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css" />
+  <!-- Order matters: commands.js registers every shortcut and ribbon action. -->
+  <script src="actions.js"></script>
+  <script src="geometry.js"></script>
+  <script src="slidesize.js"></script>
+  <script src="commands.js"></script>
+  <script src="taskpane.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Deck Shortcuts</h1>
+    <p class="sub">Click a row to run it, or press its keys.</p>
+  </header>
+
+  <div id="status" class="status" role="status" aria-live="polite">Ready.</div>
+
+  <section class="setting">
+    <div class="setting-label" id="mode-label">Line shapes up to</div>
+    <div class="seg" role="radiogroup" aria-labelledby="mode-label">
+      <button type="button" role="radio" data-mode="first">First selected</button>
+      <button type="button" role="radio" data-mode="edge">Selection edge</button>
+    </div>
+    <p class="hint" id="mode-hint"></p>
+  </section>
+
+  <input type="search" id="search" class="search" placeholder="Search shortcuts…" aria-label="Search shortcuts" />
+
+  <main id="sheet" class="sheet"></main>
+
+  <details class="diag">
+    <summary>Diagnostics</summary>
+    <dl id="diag"></dl>
+  </details>
+</body>
+</html>

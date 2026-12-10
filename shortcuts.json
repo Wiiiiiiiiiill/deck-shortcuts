@@ -1,0 +1,500 @@
+{
+  "actions": [
+    {
+      "id": "AlignLeft",
+      "type": "ExecuteFunction",
+      "name": "Align left"
+    },
+    {
+      "id": "AlignRight",
+      "type": "ExecuteFunction",
+      "name": "Align right"
+    },
+    {
+      "id": "AlignCenter",
+      "type": "ExecuteFunction",
+      "name": "Align center"
+    },
+    {
+      "id": "AlignTop",
+      "type": "ExecuteFunction",
+      "name": "Align top"
+    },
+    {
+      "id": "AlignBottom",
+      "type": "ExecuteFunction",
+      "name": "Align bottom"
+    },
+    {
+      "id": "AlignMiddle",
+      "type": "ExecuteFunction",
+      "name": "Align middle"
+    },
+    {
+      "id": "DistributeH",
+      "type": "ExecuteFunction",
+      "name": "Distribute horizontally"
+    },
+    {
+      "id": "DistributeV",
+      "type": "ExecuteFunction",
+      "name": "Distribute vertically"
+    },
+    {
+      "id": "SameSize",
+      "type": "ExecuteFunction",
+      "name": "Same size"
+    },
+    {
+      "id": "SameWidth",
+      "type": "ExecuteFunction",
+      "name": "Same width"
+    },
+    {
+      "id": "SameHeight",
+      "type": "ExecuteFunction",
+      "name": "Same height"
+    },
+    {
+      "id": "InsertTextbox",
+      "type": "ExecuteFunction",
+      "name": "Text box"
+    },
+    {
+      "id": "InsertLegend",
+      "type": "ExecuteFunction",
+      "name": "Legend"
+    },
+    {
+      "id": "InsertFootnote",
+      "type": "ExecuteFunction",
+      "name": "Footnote"
+    },
+    {
+      "id": "InsertSticker",
+      "type": "ExecuteFunction",
+      "name": "Sticker"
+    },
+    {
+      "id": "InsertSource",
+      "type": "ExecuteFunction",
+      "name": "Source"
+    },
+    {
+      "id": "StickyNote",
+      "type": "ExecuteFunction",
+      "name": "Sticky note"
+    },
+    {
+      "id": "DeleteStickies",
+      "type": "ExecuteFunction",
+      "name": "Delete all stickies"
+    },
+    {
+      "id": "SelectSimilar",
+      "type": "ExecuteFunction",
+      "name": "Select similar"
+    },
+    {
+      "id": "CopyPosition",
+      "type": "ExecuteFunction",
+      "name": "Copy position"
+    },
+    {
+      "id": "PastePosition",
+      "type": "ExecuteFunction",
+      "name": "Paste position"
+    },
+    {
+      "id": "SwapPositions",
+      "type": "ExecuteFunction",
+      "name": "Swap objects"
+    },
+    {
+      "id": "TogglePlaceholders",
+      "type": "ExecuteFunction",
+      "name": "Toggle placeholders"
+    },
+    {
+      "id": "DeleteObjects",
+      "type": "ExecuteFunction",
+      "name": "Delete objects"
+    },
+    {
+      "id": "IncreaseMargin",
+      "type": "ExecuteFunction",
+      "name": "Increase margin"
+    },
+    {
+      "id": "DecreaseMargin",
+      "type": "ExecuteFunction",
+      "name": "Decrease margin"
+    },
+    {
+      "id": "SplitTextbox",
+      "type": "ExecuteFunction",
+      "name": "Split text box"
+    },
+    {
+      "id": "SwapContrast",
+      "type": "ExecuteFunction",
+      "name": "Swap contrast"
+    },
+    {
+      "id": "AutofitOn",
+      "type": "ExecuteFunction",
+      "name": "Autoformat"
+    },
+    {
+      "id": "AutofitOff",
+      "type": "ExecuteFunction",
+      "name": "Disable autoformat"
+    },
+    {
+      "id": "WrapOn",
+      "type": "ExecuteFunction",
+      "name": "Word wrap"
+    },
+    {
+      "id": "WrapOff",
+      "type": "ExecuteFunction",
+      "name": "Disable word wrap"
+    },
+    {
+      "id": "ShapeAction",
+      "type": "ExecuteFunction",
+      "name": "Shape action"
+    },
+    {
+      "id": "ShowPanel",
+      "type": "ExecuteFunction",
+      "name": "Shortcut list"
+    },
+    {
+      "id": "StretchLeft",
+      "type": "ExecuteFunction",
+      "name": "Stretch left edge"
+    },
+    {
+      "id": "StretchRight",
+      "type": "ExecuteFunction",
+      "name": "Stretch right edge"
+    },
+    {
+      "id": "StretchTop",
+      "type": "ExecuteFunction",
+      "name": "Stretch top edge"
+    },
+    {
+      "id": "StretchBottom",
+      "type": "ExecuteFunction",
+      "name": "Stretch bottom edge"
+    }
+  ],
+  "shortcuts": [
+    {
+      "action": "AlignLeft",
+      "key": {
+        "default": "Ctrl+Alt+Left",
+        "windows": "Ctrl+Alt+Left",
+        "mac": "Ctrl+Command+Left"
+      }
+    },
+    {
+      "action": "AlignRight",
+      "key": {
+        "default": "Ctrl+Alt+Right",
+        "windows": "Ctrl+Alt+Right",
+        "mac": "Ctrl+Command+Right"
+      }
+    },
+    {
+      "action": "AlignCenter",
+      "key": {
+        "default": "Ctrl+Alt+C",
+        "windows": "Ctrl+Alt+C",
+        "mac": "Ctrl+Command+C"
+      }
+    },
+    {
+      "action": "AlignTop",
+      "key": {
+        "default": "Ctrl+Alt+Up",
+        "windows": "Ctrl+Alt+Up",
+        "mac": "Ctrl+Command+Up"
+      }
+    },
+    {
+      "action": "AlignBottom",
+      "key": {
+        "default": "Ctrl+Alt+Down",
+        "windows": "Ctrl+Alt+Down",
+        "mac": "Ctrl+Command+Down"
+      }
+    },
+    {
+      "action": "AlignMiddle",
+      "key": {
+        "default": "Ctrl+Alt+M",
+        "windows": "Ctrl+Alt+M",
+        "mac": "Ctrl+Command+M"
+      }
+    },
+    {
+      "action": "DistributeH",
+      "key": {
+        "default": "Alt+Shift+H",
+        "windows": "Alt+Shift+H",
+        "mac": "Ctrl+Command+H"
+      }
+    },
+    {
+      "action": "DistributeV",
+      "key": {
+        "default": "Alt+Shift+V",
+        "windows": "Alt+Shift+V",
+        "mac": "Ctrl+Command+V"
+      }
+    },
+    {
+      "action": "SameSize",
+      "key": {
+        "default": "Alt+Z",
+        "windows": "Alt+Z",
+        "mac": "Ctrl+Z"
+      }
+    },
+    {
+      "action": "SameWidth",
+      "key": {
+        "default": "Ctrl+Alt+E",
+        "windows": "Ctrl+Alt+E",
+        "mac": "Ctrl+Command+E"
+      }
+    },
+    {
+      "action": "SameHeight",
+      "key": {
+        "default": "Ctrl+Shift+E",
+        "windows": "Ctrl+Shift+E",
+        "mac": "Command+Shift+E"
+      }
+    },
+    {
+      "action": "InsertTextbox",
+      "key": {
+        "default": "Alt+Q",
+        "windows": "Alt+Q",
+        "mac": "Ctrl+Q"
+      }
+    },
+    {
+      "action": "InsertLegend",
+      "key": {
+        "default": "Ctrl+Alt+L",
+        "windows": "Ctrl+Alt+L",
+        "mac": "Ctrl+Command+L"
+      }
+    },
+    {
+      "action": "InsertFootnote",
+      "key": {
+        "default": "Ctrl+Alt+F",
+        "windows": "Ctrl+Alt+F",
+        "mac": "Ctrl+Shift+F"
+      }
+    },
+    {
+      "action": "InsertSticker",
+      "key": {
+        "default": "Ctrl+Alt+K",
+        "windows": "Ctrl+Alt+K",
+        "mac": "Ctrl+Command+K"
+      }
+    },
+    {
+      "action": "InsertSource",
+      "key": {
+        "default": "Ctrl+Alt+S",
+        "windows": "Ctrl+Alt+S",
+        "mac": "Ctrl+Command+S"
+      }
+    },
+    {
+      "action": "StickyNote",
+      "key": {
+        "default": "Ctrl+0",
+        "windows": "Ctrl+0",
+        "mac": "Command+0"
+      }
+    },
+    {
+      "action": "DeleteStickies",
+      "key": {
+        "default": "Ctrl+Alt+Shift+0",
+        "windows": "Ctrl+Alt+Shift+0",
+        "mac": "Ctrl+Shift+0"
+      }
+    },
+    {
+      "action": "SelectSimilar",
+      "key": {
+        "default": "Ctrl+Alt+Shift+S",
+        "windows": "Ctrl+Alt+Shift+S",
+        "mac": "Ctrl+S"
+      }
+    },
+    {
+      "action": "CopyPosition",
+      "key": {
+        "default": "Ctrl+1",
+        "windows": "Ctrl+1",
+        "mac": "Ctrl+1"
+      }
+    },
+    {
+      "action": "PastePosition",
+      "key": {
+        "default": "Ctrl+2",
+        "windows": "Ctrl+2",
+        "mac": "Ctrl+2"
+      }
+    },
+    {
+      "action": "SwapPositions",
+      "key": {
+        "default": "Alt+Shift+S",
+        "windows": "Alt+Shift+S",
+        "mac": "Ctrl+3"
+      }
+    },
+    {
+      "action": "TogglePlaceholders",
+      "key": {
+        "default": "Ctrl+Alt+Shift+P",
+        "windows": "Ctrl+Alt+Shift+P",
+        "mac": "Ctrl+Command+P"
+      }
+    },
+    {
+      "action": "DeleteObjects",
+      "key": {
+        "default": "Ctrl+Alt+Shift+O",
+        "windows": "Ctrl+Alt+Shift+O",
+        "mac": "Ctrl+Command+O"
+      }
+    },
+    {
+      "action": "IncreaseMargin",
+      "key": {
+        "default": "Alt+Shift++",
+        "windows": "Alt+Shift++",
+        "mac": "Ctrl+Command+0"
+      }
+    },
+    {
+      "action": "DecreaseMargin",
+      "key": {
+        "default": "Alt+Shift+-",
+        "windows": "Alt+Shift+-",
+        "mac": "Ctrl+Command+9"
+      }
+    },
+    {
+      "action": "SplitTextbox",
+      "key": {
+        "default": "Ctrl+Alt+J",
+        "windows": "Ctrl+Alt+J",
+        "mac": "Ctrl+Command+J"
+      }
+    },
+    {
+      "action": "SwapContrast",
+      "key": {
+        "default": "Alt+Shift+O",
+        "windows": "Alt+Shift+O",
+        "mac": "Command+Shift+O"
+      }
+    },
+    {
+      "action": "AutofitOn",
+      "key": {
+        "default": "Ctrl+8",
+        "windows": "Ctrl+8",
+        "mac": "Command+8"
+      }
+    },
+    {
+      "action": "AutofitOff",
+      "key": {
+        "default": "Ctrl+Shift+8",
+        "windows": "Ctrl+Shift+8",
+        "mac": "Command+Shift+8"
+      }
+    },
+    {
+      "action": "WrapOn",
+      "key": {
+        "default": "Ctrl+7",
+        "windows": "Ctrl+7",
+        "mac": "Command+7"
+      }
+    },
+    {
+      "action": "WrapOff",
+      "key": {
+        "default": "Ctrl+Shift+7",
+        "windows": "Ctrl+Shift+7",
+        "mac": "Command+Shift+7"
+      }
+    },
+    {
+      "action": "ShapeAction",
+      "key": {
+        "default": "Ctrl+T",
+        "windows": "Ctrl+T",
+        "mac": "Ctrl+T"
+      }
+    },
+    {
+      "action": "ShowPanel",
+      "key": {
+        "default": "Ctrl+Alt+Q",
+        "windows": "Ctrl+Alt+Q",
+        "mac": "Ctrl+Command+I"
+      }
+    },
+    {
+      "action": "StretchLeft",
+      "key": {
+        "default": "Ctrl+Alt+Shift+Left",
+        "windows": "Ctrl+Alt+Shift+Left",
+        "mac": "Ctrl+Command+Shift+Left"
+      }
+    },
+    {
+      "action": "StretchRight",
+      "key": {
+        "default": "Ctrl+Alt+Shift+Right",
+        "windows": "Ctrl+Alt+Shift+Right",
+        "mac": "Ctrl+Command+Shift+Right"
+      }
+    },
+    {
+      "action": "StretchTop",
+      "key": {
+        "default": "Ctrl+Alt+Shift+Up",
+        "windows": "Ctrl+Alt+Shift+Up",
+        "mac": "Ctrl+Command+Shift+Up"
+      }
+    },
+    {
+      "action": "StretchBottom",
+      "key": {
+        "default": "Ctrl+Alt+Shift+Down",
+        "windows": "Ctrl+Alt+Shift+Down",
+        "mac": "Ctrl+Command+Shift+Down"
+      }
+    }
+  ]
+}
