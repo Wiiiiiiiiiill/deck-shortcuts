@@ -5,6 +5,13 @@
   var Defs = window.DeckActions;
   var Core = window.DeckCore;
   var platform = /Mac/i.test(navigator.platform || navigator.userAgent) ? "mac" : "win";
+  var BUILD = document.documentElement.getAttribute("data-build") || "dev";
+
+  // Any script error shows up in the panel instead of failing silently.
+  window.addEventListener("error", function (e) {
+    var el = document.getElementById("status");
+    if (el) { el.textContent = "Panel error: " + (e.message || e) + " (build " + BUILD + ")"; el.className = "status error"; }
+  });
 
   function $(id) { return document.getElementById(id); }
 
@@ -82,6 +89,7 @@
     add("SharedRuntime 1.1", has("SharedRuntime", "1.1") + " (shortcuts)");
     add("KeyboardShortcuts 1.1", has("KeyboardShortcuts", "1.1") + " (key check)");
     add("Alignment mode", Core.state.mode);
+    add("Panel build", BUILD);
     $("diag").innerHTML = rows.join("");
   }
 
@@ -132,10 +140,7 @@
 
   function summarize() {
     if (!canCheckKeys()) {
-      $("keys-summary").textContent = "This PowerPoint can't report its add-in keys. " +
-        "Add-in keys need PowerPoint for Mac 16.105.2 or later; your version is listed above.";
-      $("check-keys").disabled = true;
-      $("reset-keys").disabled = true;
+      $("keys-summary").textContent = NO_CHECK;
       return Promise.resolve(null);
     }
     return registered().then(function (r) {
@@ -153,15 +158,32 @@
     });
   }
 
+  var NO_CHECK = "This PowerPoint doesn't let add-ins read their keyboard shortcuts " +
+    "(KeyboardShortcuts 1.1 isn't available), so the key check can't run here. The shortcuts themselves still work.";
+
+  function showReport(lines, status) {
+    var ta = $("keys-report");
+    ta.value = lines.join("\n");
+    ta.hidden = false;
+    if (status) setStatus(status);
+  }
+  function header() {
+    var version = (Office.context && Office.context.diagnostics && Office.context.diagnostics.version) || "?";
+    return "Deck Shortcuts key check — PowerPoint " + version + " on " + platform + " (build " + BUILD + ")";
+  }
+
   function label(a) { return a.label + "  " + Defs.display(keyOf(a), platform); }
 
   // Reads PowerPoint's key list and which keys clash; changes nothing.
   function checkKeys() {
+    if (!canCheckKeys()) {
+      showReport([header(), NO_CHECK], { text: "The key check can't run in this PowerPoint; your shortcuts still work.", level: "warn" });
+      return Promise.resolve();
+    }
     var btn = $("check-keys");
     btn.disabled = true;
     btn.textContent = "Checking…";
-    var version = (Office.context && Office.context.diagnostics && Office.context.diagnostics.version) || "?";
-    var lines = ["Deck Shortcuts key check — PowerPoint " + version + " on " + platform];
+    var lines = [header()];
     var level = "ok", text = "";
     return registered().then(function (r) {
       var active = r.ok.length + r.different.length;
@@ -194,12 +216,12 @@
       lines.push("Couldn't read the keys: " + errText(e));
       text = "Couldn't read the keys from PowerPoint; see Diagnostics.";
       level = "warn";
+    }).catch(function (e) {
+      lines.push("Check failed: " + errText(e));
+      text = "The key check failed; see Diagnostics."; level = "warn";
     }).then(function () {
-      setStatus({ text: text, level: level });
       $("keys-summary").textContent = lines[1] || "";
-      var ta = $("keys-report");
-      ta.value = lines.join("\n");
-      ta.hidden = false;
+      showReport(lines, { text: text, level: level });
       btn.disabled = false;
       btn.textContent = "Check keys";
     });
@@ -208,6 +230,11 @@
   // Drops any personal key choices so the add-in's own keys apply again.
   // (A null key means "use the key from the add-in's shortcut list".)
   function resetKeys() {
+    if (!canCheckKeys() || !Office.actions.replaceShortcuts) {
+      showReport([header(), NO_CHECK, "Reset isn't needed: without this feature PowerPoint can't store personal key choices either."],
+        { text: "Nothing to reset in this PowerPoint; your shortcuts use the add-in's keys.", level: "ok" });
+      return Promise.resolve();
+    }
     var btn = $("reset-keys");
     btn.disabled = true;
     var map = {};

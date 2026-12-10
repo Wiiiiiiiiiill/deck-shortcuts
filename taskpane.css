@@ -101,6 +101,7 @@ button.plain {
   border-radius: 7px; padding: 6px 10px; font: inherit; cursor: pointer; width: 100%;
 }
 button.plain:hover { background: var(--row-hover); }
+button.plain:disabled { opacity: 0.5; cursor: default; }
 
 .diag summary { cursor: pointer; color: var(--muted); }
 .keycheck { margin-top: 12px; }
