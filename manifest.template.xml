@@ -1,0 +1,1142 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Deck Shortcuts: add-in manifest. {{BASE_URL}} is replaced by the installer
+     with the HTTPS address where the web/ folder is published. -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="TaskPaneApp">
+  <Id>e2fd8311-8b07-46ea-83e8-91687132b50f</Id>
+  <Version>1.1.1.0</Version>
+  <ProviderName>Deck Shortcuts</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Deck Shortcuts"/>
+  <Description DefaultValue="Consulting-style keyboard shortcuts for PowerPoint, on the same keys as Formato's list: align, distribute, resize, insert elements, text tools and more."/>
+  <IconUrl DefaultValue="{{BASE_URL}}icons/logo-32.png"/>
+  <HighResolutionIconUrl DefaultValue="{{BASE_URL}}icons/logo-64.png"/>
+  <SupportUrl DefaultValue="{{BASE_URL}}index.html"/>
+  <Hosts>
+    <Host Name="Presentation"/>
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.1">
+      <Set Name="SharedRuntime" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="{{BASE_URL}}taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="Presentation">
+        <Runtimes>
+          <Runtime resid="Taskpane.Url" lifetime="long"/>
+        </Runtimes>
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="GetStarted.Title"/>
+            <Description resid="GetStarted.Description"/>
+            <LearnMoreUrl resid="Support.Url"/>
+          </GetStarted>
+          <FunctionFile resid="Taskpane.Url"/>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <CustomTab id="DS.Tab">
+              <Group id="DS.Group.Align">
+                <Label resid="G.Align"/>
+                <Icon>
+                  <bt:Image size="16" resid="Ic.align-left-16"/>
+                  <bt:Image size="32" resid="Ic.align-left-32"/>
+                  <bt:Image size="80" resid="Ic.align-left-80"/>
+                </Icon>
+                <Control xsi:type="Button" id="DS.AlignLeft">
+                  <Label resid="L.AlignLeft"/>
+                  <Supertip>
+                    <Title resid="Tt.AlignLeft"/>
+                    <Description resid="D.AlignLeft"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.align-left-16"/>
+                    <bt:Image size="32" resid="Ic.align-left-32"/>
+                    <bt:Image size="80" resid="Ic.align-left-80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>AlignLeft</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="DS.AlignCenter">
+                  <Label resid="L.AlignCenter"/>
+                  <Supertip>
+                    <Title resid="Tt.AlignCenter"/>
+                    <Description resid="D.AlignCenter"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.align-center-16"/>
+                    <bt:Image size="32" resid="Ic.align-center-32"/>
+                    <bt:Image size="80" resid="Ic.align-center-80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>AlignCenter</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="DS.AlignRight">
+                  <Label resid="L.AlignRight"/>
+                  <Supertip>
+                    <Title resid="Tt.AlignRight"/>
+                    <Description resid="D.AlignRight"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.align-right-16"/>
+                    <bt:Image size="32" resid="Ic.align-right-32"/>
+                    <bt:Image size="80" resid="Ic.align-right-80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>AlignRight</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="DS.AlignTop">
+                  <Label resid="L.AlignTop"/>
+                  <Supertip>
+                    <Title resid="Tt.AlignTop"/>
+                    <Description resid="D.AlignTop"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.align-top-16"/>
+                    <bt:Image size="32" resid="Ic.align-top-32"/>
+                    <bt:Image size="80" resid="Ic.align-top-80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>AlignTop</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="DS.AlignMiddle">
+                  <Label resid="L.AlignMiddle"/>
+                  <Supertip>
+                    <Title resid="Tt.AlignMiddle"/>
+                    <Description resid="D.AlignMiddle"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.align-middle-16"/>
+                    <bt:Image size="32" resid="Ic.align-middle-32"/>
+                    <bt:Image size="80" resid="Ic.align-middle-80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>AlignMiddle</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="DS.AlignBottom">
+                  <Label resid="L.AlignBottom"/>
+                  <Supertip>
+                    <Title resid="Tt.AlignBottom"/>
+                    <Description resid="D.AlignBottom"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.align-bottom-16"/>
+                    <bt:Image size="32" resid="Ic.align-bottom-32"/>
+                    <bt:Image size="80" resid="Ic.align-bottom-80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>AlignBottom</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+              <Group id="DS.Group.Distribute">
+                <Label resid="G.Distribute"/>
+                <Icon>
+                  <bt:Image size="16" resid="Ic.dist-h-16"/>
+                  <bt:Image size="32" resid="Ic.dist-h-32"/>
+                  <bt:Image size="80" resid="Ic.dist-h-80"/>
+                </Icon>
+                <Control xsi:type="Button" id="DS.DistributeH">
+                  <Label resid="L.DistributeH"/>
+                  <Supertip>
+                    <Title resid="Tt.DistributeH"/>
+                    <Description resid="D.DistributeH"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.dist-h-16"/>
+                    <bt:Image size="32" resid="Ic.dist-h-32"/>
+                    <bt:Image size="80" resid="Ic.dist-h-80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>DistributeH</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="DS.DistributeV">
+                  <Label resid="L.DistributeV"/>
+                  <Supertip>
+                    <Title resid="Tt.DistributeV"/>
+                    <Description resid="D.DistributeV"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.dist-v-16"/>
+                    <bt:Image size="32" resid="Ic.dist-v-32"/>
+                    <bt:Image size="80" resid="Ic.dist-v-80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>DistributeV</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+              <Group id="DS.Group.Size">
+                <Label resid="G.Size"/>
+                <Icon>
+                  <bt:Image size="16" resid="Ic.same-size-16"/>
+                  <bt:Image size="32" resid="Ic.same-size-32"/>
+                  <bt:Image size="80" resid="Ic.same-size-80"/>
+                </Icon>
+                <Control xsi:type="Menu" id="DS.SizeMenu">
+                  <Label resid="L.SizeMenu"/>
+                  <Supertip>
+                    <Title resid="Tt.SizeMenu"/>
+                    <Description resid="D.SizeMenu"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.same-size-16"/>
+                    <bt:Image size="32" resid="Ic.same-size-32"/>
+                    <bt:Image size="80" resid="Ic.same-size-80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="DS.SameSize">
+                      <Label resid="L.SameSize"/>
+                      <Supertip>
+                        <Title resid="Tt.SameSize"/>
+                        <Description resid="D.SameSize"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.same-size-16"/>
+                        <bt:Image size="32" resid="Ic.same-size-32"/>
+                        <bt:Image size="80" resid="Ic.same-size-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>SameSize</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="DS.SameWidth">
+                      <Label resid="L.SameWidth"/>
+                      <Supertip>
+                        <Title resid="Tt.SameWidth"/>
+                        <Description resid="D.SameWidth"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.same-width-16"/>
+                        <bt:Image size="32" resid="Ic.same-width-32"/>
+                        <bt:Image size="80" resid="Ic.same-width-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>SameWidth</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="DS.SameHeight">
+                      <Label resid="L.SameHeight"/>
+                      <Supertip>
+                        <Title resid="Tt.SameHeight"/>
+                        <Description resid="D.SameHeight"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.same-height-16"/>
+                        <bt:Image size="32" resid="Ic.same-height-32"/>
+                        <bt:Image size="80" resid="Ic.same-height-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>SameHeight</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+                <Control xsi:type="Menu" id="DS.StretchMenu">
+                  <Label resid="L.StretchMenu"/>
+                  <Supertip>
+                    <Title resid="Tt.StretchMenu"/>
+                    <Description resid="D.StretchMenu"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.stretch-16"/>
+                    <bt:Image size="32" resid="Ic.stretch-32"/>
+                    <bt:Image size="80" resid="Ic.stretch-80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="DS.StretchLeft">
+                      <Label resid="L.StretchLeft"/>
+                      <Supertip>
+                        <Title resid="Tt.StretchLeft"/>
+                        <Description resid="D.StretchLeft"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.stretch-left-16"/>
+                        <bt:Image size="32" resid="Ic.stretch-left-32"/>
+                        <bt:Image size="80" resid="Ic.stretch-left-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>StretchLeft</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="DS.StretchRight">
+                      <Label resid="L.StretchRight"/>
+                      <Supertip>
+                        <Title resid="Tt.StretchRight"/>
+                        <Description resid="D.StretchRight"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.stretch-right-16"/>
+                        <bt:Image size="32" resid="Ic.stretch-right-32"/>
+                        <bt:Image size="80" resid="Ic.stretch-right-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>StretchRight</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="DS.StretchTop">
+                      <Label resid="L.StretchTop"/>
+                      <Supertip>
+                        <Title resid="Tt.StretchTop"/>
+                        <Description resid="D.StretchTop"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.stretch-top-16"/>
+                        <bt:Image size="32" resid="Ic.stretch-top-32"/>
+                        <bt:Image size="80" resid="Ic.stretch-top-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>StretchTop</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="DS.StretchBottom">
+                      <Label resid="L.StretchBottom"/>
+                      <Supertip>
+                        <Title resid="Tt.StretchBottom"/>
+                        <Description resid="D.StretchBottom"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.stretch-bottom-16"/>
+                        <bt:Image size="32" resid="Ic.stretch-bottom-32"/>
+                        <bt:Image size="80" resid="Ic.stretch-bottom-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>StretchBottom</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+              </Group>
+              <Group id="DS.Group.Arrange">
+                <Label resid="G.Arrange"/>
+                <Icon>
+                  <bt:Image size="16" resid="Ic.swap-16"/>
+                  <bt:Image size="32" resid="Ic.swap-32"/>
+                  <bt:Image size="80" resid="Ic.swap-80"/>
+                </Icon>
+                <Control xsi:type="Button" id="DS.SwapPositions">
+                  <Label resid="L.SwapPositions"/>
+                  <Supertip>
+                    <Title resid="Tt.SwapPositions"/>
+                    <Description resid="D.SwapPositions"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.swap-16"/>
+                    <bt:Image size="32" resid="Ic.swap-32"/>
+                    <bt:Image size="80" resid="Ic.swap-80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>SwapPositions</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="DS.SelectSimilar">
+                  <Label resid="L.SelectSimilar"/>
+                  <Supertip>
+                    <Title resid="Tt.SelectSimilar"/>
+                    <Description resid="D.SelectSimilar"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.select-similar-16"/>
+                    <bt:Image size="32" resid="Ic.select-similar-32"/>
+                    <bt:Image size="80" resid="Ic.select-similar-80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>SelectSimilar</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Menu" id="DS.PositionMenu">
+                  <Label resid="L.PositionMenu"/>
+                  <Supertip>
+                    <Title resid="Tt.PositionMenu"/>
+                    <Description resid="D.PositionMenu"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.position-16"/>
+                    <bt:Image size="32" resid="Ic.position-32"/>
+                    <bt:Image size="80" resid="Ic.position-80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="DS.CopyPosition">
+                      <Label resid="L.CopyPosition"/>
+                      <Supertip>
+                        <Title resid="Tt.CopyPosition"/>
+                        <Description resid="D.CopyPosition"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.copy-pos-16"/>
+                        <bt:Image size="32" resid="Ic.copy-pos-32"/>
+                        <bt:Image size="80" resid="Ic.copy-pos-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>CopyPosition</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="DS.PastePosition">
+                      <Label resid="L.PastePosition"/>
+                      <Supertip>
+                        <Title resid="Tt.PastePosition"/>
+                        <Description resid="D.PastePosition"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.paste-pos-16"/>
+                        <bt:Image size="32" resid="Ic.paste-pos-32"/>
+                        <bt:Image size="80" resid="Ic.paste-pos-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>PastePosition</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+                <Control xsi:type="Menu" id="DS.GroupMenu">
+                  <Label resid="L.GroupMenu"/>
+                  <Supertip>
+                    <Title resid="Tt.GroupMenu"/>
+                    <Description resid="D.GroupMenu"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.group-rows-16"/>
+                    <bt:Image size="32" resid="Ic.group-rows-32"/>
+                    <bt:Image size="80" resid="Ic.group-rows-80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="DS.GroupRows">
+                      <Label resid="L.GroupRows"/>
+                      <Supertip>
+                        <Title resid="Tt.GroupRows"/>
+                        <Description resid="D.GroupRows"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.group-rows-16"/>
+                        <bt:Image size="32" resid="Ic.group-rows-32"/>
+                        <bt:Image size="80" resid="Ic.group-rows-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>GroupRows</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="DS.GroupColumns">
+                      <Label resid="L.GroupColumns"/>
+                      <Supertip>
+                        <Title resid="Tt.GroupColumns"/>
+                        <Description resid="D.GroupColumns"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.group-cols-16"/>
+                        <bt:Image size="32" resid="Ic.group-cols-32"/>
+                        <bt:Image size="80" resid="Ic.group-cols-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>GroupColumns</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+              </Group>
+              <Group id="DS.Group.Insert">
+                <Label resid="G.Insert"/>
+                <Icon>
+                  <bt:Image size="16" resid="Ic.textbox-16"/>
+                  <bt:Image size="32" resid="Ic.textbox-32"/>
+                  <bt:Image size="80" resid="Ic.textbox-80"/>
+                </Icon>
+                <Control xsi:type="Button" id="DS.InsertTextbox">
+                  <Label resid="L.InsertTextbox"/>
+                  <Supertip>
+                    <Title resid="Tt.InsertTextbox"/>
+                    <Description resid="D.InsertTextbox"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.textbox-16"/>
+                    <bt:Image size="32" resid="Ic.textbox-32"/>
+                    <bt:Image size="80" resid="Ic.textbox-80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>InsertTextbox</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="DS.StickyNote">
+                  <Label resid="L.StickyNote"/>
+                  <Supertip>
+                    <Title resid="Tt.StickyNote"/>
+                    <Description resid="D.StickyNote"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.sticky-16"/>
+                    <bt:Image size="32" resid="Ic.sticky-32"/>
+                    <bt:Image size="80" resid="Ic.sticky-80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>StickyNote</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Menu" id="DS.ElementsMenu">
+                  <Label resid="L.ElementsMenu"/>
+                  <Supertip>
+                    <Title resid="Tt.ElementsMenu"/>
+                    <Description resid="D.ElementsMenu"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.legend-16"/>
+                    <bt:Image size="32" resid="Ic.legend-32"/>
+                    <bt:Image size="80" resid="Ic.legend-80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="DS.InsertLegend">
+                      <Label resid="L.InsertLegend"/>
+                      <Supertip>
+                        <Title resid="Tt.InsertLegend"/>
+                        <Description resid="D.InsertLegend"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.legend-16"/>
+                        <bt:Image size="32" resid="Ic.legend-32"/>
+                        <bt:Image size="80" resid="Ic.legend-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>InsertLegend</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="DS.InsertFootnote">
+                      <Label resid="L.InsertFootnote"/>
+                      <Supertip>
+                        <Title resid="Tt.InsertFootnote"/>
+                        <Description resid="D.InsertFootnote"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.footnote-16"/>
+                        <bt:Image size="32" resid="Ic.footnote-32"/>
+                        <bt:Image size="80" resid="Ic.footnote-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>InsertFootnote</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="DS.InsertSource">
+                      <Label resid="L.InsertSource"/>
+                      <Supertip>
+                        <Title resid="Tt.InsertSource"/>
+                        <Description resid="D.InsertSource"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.source-16"/>
+                        <bt:Image size="32" resid="Ic.source-32"/>
+                        <bt:Image size="80" resid="Ic.source-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>InsertSource</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="DS.InsertSticker">
+                      <Label resid="L.InsertSticker"/>
+                      <Supertip>
+                        <Title resid="Tt.InsertSticker"/>
+                        <Description resid="D.InsertSticker"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.sticker-16"/>
+                        <bt:Image size="32" resid="Ic.sticker-32"/>
+                        <bt:Image size="80" resid="Ic.sticker-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>InsertSticker</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+              </Group>
+              <Group id="DS.Group.Text">
+                <Label resid="G.Text"/>
+                <Icon>
+                  <bt:Image size="16" resid="Ic.margins-16"/>
+                  <bt:Image size="32" resid="Ic.margins-32"/>
+                  <bt:Image size="80" resid="Ic.margins-80"/>
+                </Icon>
+                <Control xsi:type="Menu" id="DS.MarginMenu">
+                  <Label resid="L.MarginMenu"/>
+                  <Supertip>
+                    <Title resid="Tt.MarginMenu"/>
+                    <Description resid="D.MarginMenu"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.margins-16"/>
+                    <bt:Image size="32" resid="Ic.margins-32"/>
+                    <bt:Image size="80" resid="Ic.margins-80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="DS.IncreaseMargin">
+                      <Label resid="L.IncreaseMargin"/>
+                      <Supertip>
+                        <Title resid="Tt.IncreaseMargin"/>
+                        <Description resid="D.IncreaseMargin"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.margin-plus-16"/>
+                        <bt:Image size="32" resid="Ic.margin-plus-32"/>
+                        <bt:Image size="80" resid="Ic.margin-plus-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>IncreaseMargin</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="DS.DecreaseMargin">
+                      <Label resid="L.DecreaseMargin"/>
+                      <Supertip>
+                        <Title resid="Tt.DecreaseMargin"/>
+                        <Description resid="D.DecreaseMargin"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.margin-minus-16"/>
+                        <bt:Image size="32" resid="Ic.margin-minus-32"/>
+                        <bt:Image size="80" resid="Ic.margin-minus-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>DecreaseMargin</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+                <Control xsi:type="Menu" id="DS.FitMenu">
+                  <Label resid="L.FitMenu"/>
+                  <Supertip>
+                    <Title resid="Tt.FitMenu"/>
+                    <Description resid="D.FitMenu"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.autofit-16"/>
+                    <bt:Image size="32" resid="Ic.autofit-32"/>
+                    <bt:Image size="80" resid="Ic.autofit-80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="DS.AutofitOn">
+                      <Label resid="L.AutofitOn"/>
+                      <Supertip>
+                        <Title resid="Tt.AutofitOn"/>
+                        <Description resid="D.AutofitOn"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.autofit-16"/>
+                        <bt:Image size="32" resid="Ic.autofit-32"/>
+                        <bt:Image size="80" resid="Ic.autofit-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>AutofitOn</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="DS.AutofitOff">
+                      <Label resid="L.AutofitOff"/>
+                      <Supertip>
+                        <Title resid="Tt.AutofitOff"/>
+                        <Description resid="D.AutofitOff"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.autofit-off-16"/>
+                        <bt:Image size="32" resid="Ic.autofit-off-32"/>
+                        <bt:Image size="80" resid="Ic.autofit-off-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>AutofitOff</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="DS.WrapOn">
+                      <Label resid="L.WrapOn"/>
+                      <Supertip>
+                        <Title resid="Tt.WrapOn"/>
+                        <Description resid="D.WrapOn"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.wrap-16"/>
+                        <bt:Image size="32" resid="Ic.wrap-32"/>
+                        <bt:Image size="80" resid="Ic.wrap-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>WrapOn</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="DS.WrapOff">
+                      <Label resid="L.WrapOff"/>
+                      <Supertip>
+                        <Title resid="Tt.WrapOff"/>
+                        <Description resid="D.WrapOff"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.wrap-off-16"/>
+                        <bt:Image size="32" resid="Ic.wrap-off-32"/>
+                        <bt:Image size="80" resid="Ic.wrap-off-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>WrapOff</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+                <Control xsi:type="Button" id="DS.SplitTextbox">
+                  <Label resid="L.SplitTextbox"/>
+                  <Supertip>
+                    <Title resid="Tt.SplitTextbox"/>
+                    <Description resid="D.SplitTextbox"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.split-16"/>
+                    <bt:Image size="32" resid="Ic.split-32"/>
+                    <bt:Image size="80" resid="Ic.split-80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>SplitTextbox</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="DS.SwapContrast">
+                  <Label resid="L.SwapContrast"/>
+                  <Supertip>
+                    <Title resid="Tt.SwapContrast"/>
+                    <Description resid="D.SwapContrast"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.contrast-16"/>
+                    <bt:Image size="32" resid="Ic.contrast-32"/>
+                    <bt:Image size="80" resid="Ic.contrast-80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>SwapContrast</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Button" id="DS.ConvertToDots">
+                  <Label resid="L.ConvertToDots"/>
+                  <Supertip>
+                    <Title resid="Tt.ConvertToDots"/>
+                    <Description resid="D.ConvertToDots"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.dots-16"/>
+                    <bt:Image size="32" resid="Ic.dots-32"/>
+                    <bt:Image size="80" resid="Ic.dots-80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>ConvertToDots</FunctionName>
+                  </Action>
+                </Control>
+              </Group>
+              <Group id="DS.Group.Tools">
+                <Label resid="G.Tools"/>
+                <Icon>
+                  <bt:Image size="16" resid="Ic.keyboard-16"/>
+                  <bt:Image size="32" resid="Ic.keyboard-32"/>
+                  <bt:Image size="80" resid="Ic.keyboard-80"/>
+                </Icon>
+                <Control xsi:type="Button" id="DS.ShapeAction">
+                  <Label resid="L.ShapeAction"/>
+                  <Supertip>
+                    <Title resid="Tt.ShapeAction"/>
+                    <Description resid="D.ShapeAction"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.straighten-16"/>
+                    <bt:Image size="32" resid="Ic.straighten-32"/>
+                    <bt:Image size="80" resid="Ic.straighten-80"/>
+                  </Icon>
+                  <Action xsi:type="ExecuteFunction">
+                    <FunctionName>ShapeAction</FunctionName>
+                  </Action>
+                </Control>
+                <Control xsi:type="Menu" id="DS.CleanMenu">
+                  <Label resid="L.CleanMenu"/>
+                  <Supertip>
+                    <Title resid="Tt.CleanMenu"/>
+                    <Description resid="D.CleanMenu"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.cleanup-16"/>
+                    <bt:Image size="32" resid="Ic.cleanup-32"/>
+                    <bt:Image size="80" resid="Ic.cleanup-80"/>
+                  </Icon>
+                  <Items>
+                    <Item id="DS.DeleteStickies">
+                      <Label resid="L.DeleteStickies"/>
+                      <Supertip>
+                        <Title resid="Tt.DeleteStickies"/>
+                        <Description resid="D.DeleteStickies"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.delete-stickies-16"/>
+                        <bt:Image size="32" resid="Ic.delete-stickies-32"/>
+                        <bt:Image size="80" resid="Ic.delete-stickies-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>DeleteStickies</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="DS.TogglePlaceholders">
+                      <Label resid="L.TogglePlaceholders"/>
+                      <Supertip>
+                        <Title resid="Tt.TogglePlaceholders"/>
+                        <Description resid="D.TogglePlaceholders"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.placeholders-16"/>
+                        <bt:Image size="32" resid="Ic.placeholders-32"/>
+                        <bt:Image size="80" resid="Ic.placeholders-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>TogglePlaceholders</FunctionName>
+                      </Action>
+                    </Item>
+                    <Item id="DS.DeleteObjects">
+                      <Label resid="L.DeleteObjects"/>
+                      <Supertip>
+                        <Title resid="Tt.DeleteObjects"/>
+                        <Description resid="D.DeleteObjects"/>
+                      </Supertip>
+                      <Icon>
+                        <bt:Image size="16" resid="Ic.delete-objects-16"/>
+                        <bt:Image size="32" resid="Ic.delete-objects-32"/>
+                        <bt:Image size="80" resid="Ic.delete-objects-80"/>
+                      </Icon>
+                      <Action xsi:type="ExecuteFunction">
+                        <FunctionName>DeleteObjects</FunctionName>
+                      </Action>
+                    </Item>
+                  </Items>
+                </Control>
+                <Control xsi:type="Button" id="DS.ShowPanel">
+                  <Label resid="L.ShowPanel"/>
+                  <Supertip>
+                    <Title resid="Tt.ShowPanel"/>
+                    <Description resid="D.ShowPanel"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Ic.keyboard-16"/>
+                    <bt:Image size="32" resid="Ic.keyboard-32"/>
+                    <bt:Image size="80" resid="Ic.keyboard-80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+              <Label resid="Tab.Label"/>
+            </CustomTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Ic.align-bottom-16" DefaultValue="{{BASE_URL}}icons/align-bottom-16.png"/>
+        <bt:Image id="Ic.align-bottom-32" DefaultValue="{{BASE_URL}}icons/align-bottom-32.png"/>
+        <bt:Image id="Ic.align-bottom-80" DefaultValue="{{BASE_URL}}icons/align-bottom-80.png"/>
+        <bt:Image id="Ic.align-center-16" DefaultValue="{{BASE_URL}}icons/align-center-16.png"/>
+        <bt:Image id="Ic.align-center-32" DefaultValue="{{BASE_URL}}icons/align-center-32.png"/>
+        <bt:Image id="Ic.align-center-80" DefaultValue="{{BASE_URL}}icons/align-center-80.png"/>
+        <bt:Image id="Ic.align-left-16" DefaultValue="{{BASE_URL}}icons/align-left-16.png"/>
+        <bt:Image id="Ic.align-left-32" DefaultValue="{{BASE_URL}}icons/align-left-32.png"/>
+        <bt:Image id="Ic.align-left-80" DefaultValue="{{BASE_URL}}icons/align-left-80.png"/>
+        <bt:Image id="Ic.align-middle-16" DefaultValue="{{BASE_URL}}icons/align-middle-16.png"/>
+        <bt:Image id="Ic.align-middle-32" DefaultValue="{{BASE_URL}}icons/align-middle-32.png"/>
+        <bt:Image id="Ic.align-middle-80" DefaultValue="{{BASE_URL}}icons/align-middle-80.png"/>
+        <bt:Image id="Ic.align-right-16" DefaultValue="{{BASE_URL}}icons/align-right-16.png"/>
+        <bt:Image id="Ic.align-right-32" DefaultValue="{{BASE_URL}}icons/align-right-32.png"/>
+        <bt:Image id="Ic.align-right-80" DefaultValue="{{BASE_URL}}icons/align-right-80.png"/>
+        <bt:Image id="Ic.align-top-16" DefaultValue="{{BASE_URL}}icons/align-top-16.png"/>
+        <bt:Image id="Ic.align-top-32" DefaultValue="{{BASE_URL}}icons/align-top-32.png"/>
+        <bt:Image id="Ic.align-top-80" DefaultValue="{{BASE_URL}}icons/align-top-80.png"/>
+        <bt:Image id="Ic.autofit-16" DefaultValue="{{BASE_URL}}icons/autofit-16.png"/>
+        <bt:Image id="Ic.autofit-32" DefaultValue="{{BASE_URL}}icons/autofit-32.png"/>
+        <bt:Image id="Ic.autofit-80" DefaultValue="{{BASE_URL}}icons/autofit-80.png"/>
+        <bt:Image id="Ic.autofit-off-16" DefaultValue="{{BASE_URL}}icons/autofit-off-16.png"/>
+        <bt:Image id="Ic.autofit-off-32" DefaultValue="{{BASE_URL}}icons/autofit-off-32.png"/>
+        <bt:Image id="Ic.autofit-off-80" DefaultValue="{{BASE_URL}}icons/autofit-off-80.png"/>
+        <bt:Image id="Ic.cleanup-16" DefaultValue="{{BASE_URL}}icons/cleanup-16.png"/>
+        <bt:Image id="Ic.cleanup-32" DefaultValue="{{BASE_URL}}icons/cleanup-32.png"/>
+        <bt:Image id="Ic.cleanup-80" DefaultValue="{{BASE_URL}}icons/cleanup-80.png"/>
+        <bt:Image id="Ic.contrast-16" DefaultValue="{{BASE_URL}}icons/contrast-16.png"/>
+        <bt:Image id="Ic.contrast-32" DefaultValue="{{BASE_URL}}icons/contrast-32.png"/>
+        <bt:Image id="Ic.contrast-80" DefaultValue="{{BASE_URL}}icons/contrast-80.png"/>
+        <bt:Image id="Ic.copy-pos-16" DefaultValue="{{BASE_URL}}icons/copy-pos-16.png"/>
+        <bt:Image id="Ic.copy-pos-32" DefaultValue="{{BASE_URL}}icons/copy-pos-32.png"/>
+        <bt:Image id="Ic.copy-pos-80" DefaultValue="{{BASE_URL}}icons/copy-pos-80.png"/>
+        <bt:Image id="Ic.delete-objects-16" DefaultValue="{{BASE_URL}}icons/delete-objects-16.png"/>
+        <bt:Image id="Ic.delete-objects-32" DefaultValue="{{BASE_URL}}icons/delete-objects-32.png"/>
+        <bt:Image id="Ic.delete-objects-80" DefaultValue="{{BASE_URL}}icons/delete-objects-80.png"/>
+        <bt:Image id="Ic.delete-stickies-16" DefaultValue="{{BASE_URL}}icons/delete-stickies-16.png"/>
+        <bt:Image id="Ic.delete-stickies-32" DefaultValue="{{BASE_URL}}icons/delete-stickies-32.png"/>
+        <bt:Image id="Ic.delete-stickies-80" DefaultValue="{{BASE_URL}}icons/delete-stickies-80.png"/>
+        <bt:Image id="Ic.dist-h-16" DefaultValue="{{BASE_URL}}icons/dist-h-16.png"/>
+        <bt:Image id="Ic.dist-h-32" DefaultValue="{{BASE_URL}}icons/dist-h-32.png"/>
+        <bt:Image id="Ic.dist-h-80" DefaultValue="{{BASE_URL}}icons/dist-h-80.png"/>
+        <bt:Image id="Ic.dist-v-16" DefaultValue="{{BASE_URL}}icons/dist-v-16.png"/>
+        <bt:Image id="Ic.dist-v-32" DefaultValue="{{BASE_URL}}icons/dist-v-32.png"/>
+        <bt:Image id="Ic.dist-v-80" DefaultValue="{{BASE_URL}}icons/dist-v-80.png"/>
+        <bt:Image id="Ic.dots-16" DefaultValue="{{BASE_URL}}icons/dots-16.png"/>
+        <bt:Image id="Ic.dots-32" DefaultValue="{{BASE_URL}}icons/dots-32.png"/>
+        <bt:Image id="Ic.dots-80" DefaultValue="{{BASE_URL}}icons/dots-80.png"/>
+        <bt:Image id="Ic.footnote-16" DefaultValue="{{BASE_URL}}icons/footnote-16.png"/>
+        <bt:Image id="Ic.footnote-32" DefaultValue="{{BASE_URL}}icons/footnote-32.png"/>
+        <bt:Image id="Ic.footnote-80" DefaultValue="{{BASE_URL}}icons/footnote-80.png"/>
+        <bt:Image id="Ic.group-cols-16" DefaultValue="{{BASE_URL}}icons/group-cols-16.png"/>
+        <bt:Image id="Ic.group-cols-32" DefaultValue="{{BASE_URL}}icons/group-cols-32.png"/>
+        <bt:Image id="Ic.group-cols-80" DefaultValue="{{BASE_URL}}icons/group-cols-80.png"/>
+        <bt:Image id="Ic.group-rows-16" DefaultValue="{{BASE_URL}}icons/group-rows-16.png"/>
+        <bt:Image id="Ic.group-rows-32" DefaultValue="{{BASE_URL}}icons/group-rows-32.png"/>
+        <bt:Image id="Ic.group-rows-80" DefaultValue="{{BASE_URL}}icons/group-rows-80.png"/>
+        <bt:Image id="Ic.keyboard-16" DefaultValue="{{BASE_URL}}icons/keyboard-16.png"/>
+        <bt:Image id="Ic.keyboard-32" DefaultValue="{{BASE_URL}}icons/keyboard-32.png"/>
+        <bt:Image id="Ic.keyboard-80" DefaultValue="{{BASE_URL}}icons/keyboard-80.png"/>
+        <bt:Image id="Ic.legend-16" DefaultValue="{{BASE_URL}}icons/legend-16.png"/>
+        <bt:Image id="Ic.legend-32" DefaultValue="{{BASE_URL}}icons/legend-32.png"/>
+        <bt:Image id="Ic.legend-80" DefaultValue="{{BASE_URL}}icons/legend-80.png"/>
+        <bt:Image id="Ic.logo-16" DefaultValue="{{BASE_URL}}icons/logo-16.png"/>
+        <bt:Image id="Ic.logo-32" DefaultValue="{{BASE_URL}}icons/logo-32.png"/>
+        <bt:Image id="Ic.logo-80" DefaultValue="{{BASE_URL}}icons/logo-80.png"/>
+        <bt:Image id="Ic.margin-minus-16" DefaultValue="{{BASE_URL}}icons/margin-minus-16.png"/>
+        <bt:Image id="Ic.margin-minus-32" DefaultValue="{{BASE_URL}}icons/margin-minus-32.png"/>
+        <bt:Image id="Ic.margin-minus-80" DefaultValue="{{BASE_URL}}icons/margin-minus-80.png"/>
+        <bt:Image id="Ic.margin-plus-16" DefaultValue="{{BASE_URL}}icons/margin-plus-16.png"/>
+        <bt:Image id="Ic.margin-plus-32" DefaultValue="{{BASE_URL}}icons/margin-plus-32.png"/>
+        <bt:Image id="Ic.margin-plus-80" DefaultValue="{{BASE_URL}}icons/margin-plus-80.png"/>
+        <bt:Image id="Ic.margins-16" DefaultValue="{{BASE_URL}}icons/margins-16.png"/>
+        <bt:Image id="Ic.margins-32" DefaultValue="{{BASE_URL}}icons/margins-32.png"/>
+        <bt:Image id="Ic.margins-80" DefaultValue="{{BASE_URL}}icons/margins-80.png"/>
+        <bt:Image id="Ic.paste-pos-16" DefaultValue="{{BASE_URL}}icons/paste-pos-16.png"/>
+        <bt:Image id="Ic.paste-pos-32" DefaultValue="{{BASE_URL}}icons/paste-pos-32.png"/>
+        <bt:Image id="Ic.paste-pos-80" DefaultValue="{{BASE_URL}}icons/paste-pos-80.png"/>
+        <bt:Image id="Ic.placeholders-16" DefaultValue="{{BASE_URL}}icons/placeholders-16.png"/>
+        <bt:Image id="Ic.placeholders-32" DefaultValue="{{BASE_URL}}icons/placeholders-32.png"/>
+        <bt:Image id="Ic.placeholders-80" DefaultValue="{{BASE_URL}}icons/placeholders-80.png"/>
+        <bt:Image id="Ic.position-16" DefaultValue="{{BASE_URL}}icons/position-16.png"/>
+        <bt:Image id="Ic.position-32" DefaultValue="{{BASE_URL}}icons/position-32.png"/>
+        <bt:Image id="Ic.position-80" DefaultValue="{{BASE_URL}}icons/position-80.png"/>
+        <bt:Image id="Ic.same-height-16" DefaultValue="{{BASE_URL}}icons/same-height-16.png"/>
+        <bt:Image id="Ic.same-height-32" DefaultValue="{{BASE_URL}}icons/same-height-32.png"/>
+        <bt:Image id="Ic.same-height-80" DefaultValue="{{BASE_URL}}icons/same-height-80.png"/>
+        <bt:Image id="Ic.same-size-16" DefaultValue="{{BASE_URL}}icons/same-size-16.png"/>
+        <bt:Image id="Ic.same-size-32" DefaultValue="{{BASE_URL}}icons/same-size-32.png"/>
+        <bt:Image id="Ic.same-size-80" DefaultValue="{{BASE_URL}}icons/same-size-80.png"/>
+        <bt:Image id="Ic.same-width-16" DefaultValue="{{BASE_URL}}icons/same-width-16.png"/>
+        <bt:Image id="Ic.same-width-32" DefaultValue="{{BASE_URL}}icons/same-width-32.png"/>
+        <bt:Image id="Ic.same-width-80" DefaultValue="{{BASE_URL}}icons/same-width-80.png"/>
+        <bt:Image id="Ic.select-similar-16" DefaultValue="{{BASE_URL}}icons/select-similar-16.png"/>
+        <bt:Image id="Ic.select-similar-32" DefaultValue="{{BASE_URL}}icons/select-similar-32.png"/>
+        <bt:Image id="Ic.select-similar-80" DefaultValue="{{BASE_URL}}icons/select-similar-80.png"/>
+        <bt:Image id="Ic.source-16" DefaultValue="{{BASE_URL}}icons/source-16.png"/>
+        <bt:Image id="Ic.source-32" DefaultValue="{{BASE_URL}}icons/source-32.png"/>
+        <bt:Image id="Ic.source-80" DefaultValue="{{BASE_URL}}icons/source-80.png"/>
+        <bt:Image id="Ic.split-16" DefaultValue="{{BASE_URL}}icons/split-16.png"/>
+        <bt:Image id="Ic.split-32" DefaultValue="{{BASE_URL}}icons/split-32.png"/>
+        <bt:Image id="Ic.split-80" DefaultValue="{{BASE_URL}}icons/split-80.png"/>
+        <bt:Image id="Ic.sticker-16" DefaultValue="{{BASE_URL}}icons/sticker-16.png"/>
+        <bt:Image id="Ic.sticker-32" DefaultValue="{{BASE_URL}}icons/sticker-32.png"/>
+        <bt:Image id="Ic.sticker-80" DefaultValue="{{BASE_URL}}icons/sticker-80.png"/>
+        <bt:Image id="Ic.sticky-16" DefaultValue="{{BASE_URL}}icons/sticky-16.png"/>
+        <bt:Image id="Ic.sticky-32" DefaultValue="{{BASE_URL}}icons/sticky-32.png"/>
+        <bt:Image id="Ic.sticky-80" DefaultValue="{{BASE_URL}}icons/sticky-80.png"/>
+        <bt:Image id="Ic.straighten-16" DefaultValue="{{BASE_URL}}icons/straighten-16.png"/>
+        <bt:Image id="Ic.straighten-32" DefaultValue="{{BASE_URL}}icons/straighten-32.png"/>
+        <bt:Image id="Ic.straighten-80" DefaultValue="{{BASE_URL}}icons/straighten-80.png"/>
+        <bt:Image id="Ic.stretch-16" DefaultValue="{{BASE_URL}}icons/stretch-16.png"/>
+        <bt:Image id="Ic.stretch-32" DefaultValue="{{BASE_URL}}icons/stretch-32.png"/>
+        <bt:Image id="Ic.stretch-80" DefaultValue="{{BASE_URL}}icons/stretch-80.png"/>
+        <bt:Image id="Ic.stretch-bottom-16" DefaultValue="{{BASE_URL}}icons/stretch-bottom-16.png"/>
+        <bt:Image id="Ic.stretch-bottom-32" DefaultValue="{{BASE_URL}}icons/stretch-bottom-32.png"/>
+        <bt:Image id="Ic.stretch-bottom-80" DefaultValue="{{BASE_URL}}icons/stretch-bottom-80.png"/>
+        <bt:Image id="Ic.stretch-left-16" DefaultValue="{{BASE_URL}}icons/stretch-left-16.png"/>
+        <bt:Image id="Ic.stretch-left-32" DefaultValue="{{BASE_URL}}icons/stretch-left-32.png"/>
+        <bt:Image id="Ic.stretch-left-80" DefaultValue="{{BASE_URL}}icons/stretch-left-80.png"/>
+        <bt:Image id="Ic.stretch-right-16" DefaultValue="{{BASE_URL}}icons/stretch-right-16.png"/>
+        <bt:Image id="Ic.stretch-right-32" DefaultValue="{{BASE_URL}}icons/stretch-right-32.png"/>
+        <bt:Image id="Ic.stretch-right-80" DefaultValue="{{BASE_URL}}icons/stretch-right-80.png"/>
+        <bt:Image id="Ic.stretch-top-16" DefaultValue="{{BASE_URL}}icons/stretch-top-16.png"/>
+        <bt:Image id="Ic.stretch-top-32" DefaultValue="{{BASE_URL}}icons/stretch-top-32.png"/>
+        <bt:Image id="Ic.stretch-top-80" DefaultValue="{{BASE_URL}}icons/stretch-top-80.png"/>
+        <bt:Image id="Ic.swap-16" DefaultValue="{{BASE_URL}}icons/swap-16.png"/>
+        <bt:Image id="Ic.swap-32" DefaultValue="{{BASE_URL}}icons/swap-32.png"/>
+        <bt:Image id="Ic.swap-80" DefaultValue="{{BASE_URL}}icons/swap-80.png"/>
+        <bt:Image id="Ic.textbox-16" DefaultValue="{{BASE_URL}}icons/textbox-16.png"/>
+        <bt:Image id="Ic.textbox-32" DefaultValue="{{BASE_URL}}icons/textbox-32.png"/>
+        <bt:Image id="Ic.textbox-80" DefaultValue="{{BASE_URL}}icons/textbox-80.png"/>
+        <bt:Image id="Ic.wrap-16" DefaultValue="{{BASE_URL}}icons/wrap-16.png"/>
+        <bt:Image id="Ic.wrap-32" DefaultValue="{{BASE_URL}}icons/wrap-32.png"/>
+        <bt:Image id="Ic.wrap-80" DefaultValue="{{BASE_URL}}icons/wrap-80.png"/>
+        <bt:Image id="Ic.wrap-off-16" DefaultValue="{{BASE_URL}}icons/wrap-off-16.png"/>
+        <bt:Image id="Ic.wrap-off-32" DefaultValue="{{BASE_URL}}icons/wrap-off-32.png"/>
+        <bt:Image id="Ic.wrap-off-80" DefaultValue="{{BASE_URL}}icons/wrap-off-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="Taskpane.Url" DefaultValue="{{BASE_URL}}taskpane.html"/>
+        <bt:Url id="Support.Url" DefaultValue="{{BASE_URL}}index.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="Tab.Label" DefaultValue="Shortcuts"/>
+        <bt:String id="GetStarted.Title" DefaultValue="Deck Shortcuts is ready"/>
+        <bt:String id="G.Align" DefaultValue="Align"/>
+        <bt:String id="L.AlignLeft" DefaultValue="Left"/>
+        <bt:String id="Tt.AlignLeft" DefaultValue="Align left"/>
+        <bt:String id="L.AlignCenter" DefaultValue="Center"/>
+        <bt:String id="Tt.AlignCenter" DefaultValue="Align center"/>
+        <bt:String id="L.AlignRight" DefaultValue="Right"/>
+        <bt:String id="Tt.AlignRight" DefaultValue="Align right"/>
+        <bt:String id="L.AlignTop" DefaultValue="Top"/>
+        <bt:String id="Tt.AlignTop" DefaultValue="Align top"/>
+        <bt:String id="L.AlignMiddle" DefaultValue="Middle"/>
+        <bt:String id="Tt.AlignMiddle" DefaultValue="Align middle"/>
+        <bt:String id="L.AlignBottom" DefaultValue="Bottom"/>
+        <bt:String id="Tt.AlignBottom" DefaultValue="Align bottom"/>
+        <bt:String id="G.Distribute" DefaultValue="Distribute"/>
+        <bt:String id="L.DistributeH" DefaultValue="Horizontal"/>
+        <bt:String id="Tt.DistributeH" DefaultValue="Distribute horizontally"/>
+        <bt:String id="L.DistributeV" DefaultValue="Vertical"/>
+        <bt:String id="Tt.DistributeV" DefaultValue="Distribute vertically"/>
+        <bt:String id="G.Size" DefaultValue="Size"/>
+        <bt:String id="L.SizeMenu" DefaultValue="Same size"/>
+        <bt:String id="L.SameSize" DefaultValue="Same size"/>
+        <bt:String id="Tt.SameSize" DefaultValue="Same size"/>
+        <bt:String id="L.SameWidth" DefaultValue="Same width"/>
+        <bt:String id="Tt.SameWidth" DefaultValue="Same width"/>
+        <bt:String id="L.SameHeight" DefaultValue="Same height"/>
+        <bt:String id="Tt.SameHeight" DefaultValue="Same height"/>
+        <bt:String id="Tt.SizeMenu" DefaultValue="Same size"/>
+        <bt:String id="L.StretchMenu" DefaultValue="Stretch"/>
+        <bt:String id="L.StretchLeft" DefaultValue="Stretch left edge"/>
+        <bt:String id="Tt.StretchLeft" DefaultValue="Stretch left edge"/>
+        <bt:String id="L.StretchRight" DefaultValue="Stretch right edge"/>
+        <bt:String id="Tt.StretchRight" DefaultValue="Stretch right edge"/>
+        <bt:String id="L.StretchTop" DefaultValue="Stretch top edge"/>
+        <bt:String id="Tt.StretchTop" DefaultValue="Stretch top edge"/>
+        <bt:String id="L.StretchBottom" DefaultValue="Stretch bottom edge"/>
+        <bt:String id="Tt.StretchBottom" DefaultValue="Stretch bottom edge"/>
+        <bt:String id="Tt.StretchMenu" DefaultValue="Stretch"/>
+        <bt:String id="G.Arrange" DefaultValue="Arrange"/>
+        <bt:String id="L.SwapPositions" DefaultValue="Swap"/>
+        <bt:String id="Tt.SwapPositions" DefaultValue="Swap objects"/>
+        <bt:String id="L.SelectSimilar" DefaultValue="Select similar"/>
+        <bt:String id="Tt.SelectSimilar" DefaultValue="Select similar"/>
+        <bt:String id="L.PositionMenu" DefaultValue="Position"/>
+        <bt:String id="L.CopyPosition" DefaultValue="Copy position"/>
+        <bt:String id="Tt.CopyPosition" DefaultValue="Copy position"/>
+        <bt:String id="L.PastePosition" DefaultValue="Paste position"/>
+        <bt:String id="Tt.PastePosition" DefaultValue="Paste position"/>
+        <bt:String id="Tt.PositionMenu" DefaultValue="Position"/>
+        <bt:String id="L.GroupMenu" DefaultValue="Group"/>
+        <bt:String id="L.GroupRows" DefaultValue="Group as rows"/>
+        <bt:String id="Tt.GroupRows" DefaultValue="Group as rows"/>
+        <bt:String id="L.GroupColumns" DefaultValue="Group as columns"/>
+        <bt:String id="Tt.GroupColumns" DefaultValue="Group as columns"/>
+        <bt:String id="Tt.GroupMenu" DefaultValue="Group"/>
+        <bt:String id="G.Insert" DefaultValue="Insert"/>
+        <bt:String id="L.InsertTextbox" DefaultValue="Text box"/>
+        <bt:String id="Tt.InsertTextbox" DefaultValue="Text box"/>
+        <bt:String id="L.StickyNote" DefaultValue="Sticky note"/>
+        <bt:String id="Tt.StickyNote" DefaultValue="Sticky note"/>
+        <bt:String id="L.ElementsMenu" DefaultValue="Elements"/>
+        <bt:String id="L.InsertLegend" DefaultValue="Legend"/>
+        <bt:String id="Tt.InsertLegend" DefaultValue="Legend"/>
+        <bt:String id="L.InsertFootnote" DefaultValue="Footnote"/>
+        <bt:String id="Tt.InsertFootnote" DefaultValue="Footnote"/>
+        <bt:String id="L.InsertSource" DefaultValue="Source"/>
+        <bt:String id="Tt.InsertSource" DefaultValue="Source"/>
+        <bt:String id="L.InsertSticker" DefaultValue="Sticker"/>
+        <bt:String id="Tt.InsertSticker" DefaultValue="Sticker"/>
+        <bt:String id="Tt.ElementsMenu" DefaultValue="Elements"/>
+        <bt:String id="G.Text" DefaultValue="Text"/>
+        <bt:String id="L.MarginMenu" DefaultValue="Margins"/>
+        <bt:String id="L.IncreaseMargin" DefaultValue="Increase margin"/>
+        <bt:String id="Tt.IncreaseMargin" DefaultValue="Increase margin"/>
+        <bt:String id="L.DecreaseMargin" DefaultValue="Decrease margin"/>
+        <bt:String id="Tt.DecreaseMargin" DefaultValue="Decrease margin"/>
+        <bt:String id="Tt.MarginMenu" DefaultValue="Margins"/>
+        <bt:String id="L.FitMenu" DefaultValue="Fit &amp; wrap"/>
+        <bt:String id="L.AutofitOn" DefaultValue="Resize shape to fit text"/>
+        <bt:String id="Tt.AutofitOn" DefaultValue="Autoformat"/>
+        <bt:String id="L.AutofitOff" DefaultValue="Don't resize shape"/>
+        <bt:String id="Tt.AutofitOff" DefaultValue="Disable autoformat"/>
+        <bt:String id="L.WrapOn" DefaultValue="Word wrap"/>
+        <bt:String id="Tt.WrapOn" DefaultValue="Word wrap"/>
+        <bt:String id="L.WrapOff" DefaultValue="No word wrap"/>
+        <bt:String id="Tt.WrapOff" DefaultValue="Disable word wrap"/>
+        <bt:String id="Tt.FitMenu" DefaultValue="Fit &amp; wrap"/>
+        <bt:String id="L.SplitTextbox" DefaultValue="Split"/>
+        <bt:String id="Tt.SplitTextbox" DefaultValue="Split text box"/>
+        <bt:String id="L.SwapContrast" DefaultValue="Contrast"/>
+        <bt:String id="Tt.SwapContrast" DefaultValue="Swap contrast"/>
+        <bt:String id="L.ConvertToDots" DefaultValue="Dots"/>
+        <bt:String id="Tt.ConvertToDots" DefaultValue="Convert to dots"/>
+        <bt:String id="G.Tools" DefaultValue="Tools"/>
+        <bt:String id="L.ShapeAction" DefaultValue="Straighten"/>
+        <bt:String id="Tt.ShapeAction" DefaultValue="Shape action"/>
+        <bt:String id="L.CleanMenu" DefaultValue="Clean up"/>
+        <bt:String id="L.DeleteStickies" DefaultValue="Delete all stickies"/>
+        <bt:String id="Tt.DeleteStickies" DefaultValue="Delete all stickies"/>
+        <bt:String id="L.TogglePlaceholders" DefaultValue="Toggle placeholders"/>
+        <bt:String id="Tt.TogglePlaceholders" DefaultValue="Toggle placeholders"/>
+        <bt:String id="L.DeleteObjects" DefaultValue="Delete objects on all slides"/>
+        <bt:String id="Tt.DeleteObjects" DefaultValue="Delete objects"/>
+        <bt:String id="Tt.CleanMenu" DefaultValue="Clean up"/>
+        <bt:String id="L.ShowPanel" DefaultValue="Shortcuts"/>
+        <bt:String id="Tt.ShowPanel" DefaultValue="Shortcut list"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="GetStarted.Description" DefaultValue="Open the Shortcuts tab, or press Control+Command+I (Mac) / Ctrl+Alt+Q (Windows) for the shortcut list."/>
+        <bt:String id="D.AlignLeft" DefaultValue="Line up left edges to the first-selected shape. One shape: align to the slide. Mac ⌃⌘← · Windows Ctrl+Alt+←"/>
+        <bt:String id="D.AlignCenter" DefaultValue="Line up horizontal centres to the first-selected shape. One shape: align to the slide. Mac ⌃⌘C · Windows Ctrl+Alt+C"/>
+        <bt:String id="D.AlignRight" DefaultValue="Line up right edges to the first-selected shape. One shape: align to the slide. Mac ⌃⌘→ · Windows Ctrl+Alt+→"/>
+        <bt:String id="D.AlignTop" DefaultValue="Line up top edges to the first-selected shape. One shape: align to the slide. Mac ⌃⌘↑ · Windows Ctrl+Alt+↑"/>
+        <bt:String id="D.AlignMiddle" DefaultValue="Line up vertical middles to the first-selected shape. One shape: align to the slide. Mac ⌃⌘M · Windows Ctrl+Alt+M"/>
+        <bt:String id="D.AlignBottom" DefaultValue="Line up bottom edges to the first-selected shape. One shape: align to the slide. Mac ⌃⌘↓ · Windows Ctrl+Alt+↓"/>
+        <bt:String id="D.DistributeH" DefaultValue="Equal horizontal gaps between 3 or more shapes. One shape: centre it on the slide. Mac ⌃⌘H · Windows Alt+Shift+H"/>
+        <bt:String id="D.DistributeV" DefaultValue="Equal vertical gaps between 3 or more shapes. One shape: centre it on the slide. Mac ⌃⌘V · Windows Alt+Shift+V"/>
+        <bt:String id="D.SameSize" DefaultValue="Give the other shapes the first-selected shape's width and height. Mac ⌃Z · Windows Alt+Z"/>
+        <bt:String id="D.SameWidth" DefaultValue="Give the other shapes the first-selected shape's width. Mac ⌃⌘E · Windows Ctrl+Alt+E"/>
+        <bt:String id="D.SameHeight" DefaultValue="Give the other shapes the first-selected shape's height. Mac ⇧⌘E · Windows Ctrl+Shift+E"/>
+        <bt:String id="D.SizeMenu" DefaultValue="Give the other shapes the first-selected shape's size."/>
+        <bt:String id="D.StretchLeft" DefaultValue="Move each shape's left edge to the first-selected shape's left edge. Mac ⌃⇧⌘← · Windows Ctrl+Alt+Shift+←"/>
+        <bt:String id="D.StretchRight" DefaultValue="Move each shape's right edge to the first-selected shape's right edge. Mac ⌃⇧⌘→ · Windows Ctrl+Alt+Shift+→"/>
+        <bt:String id="D.StretchTop" DefaultValue="Move each shape's top edge to the first-selected shape's top edge. Mac ⌃⇧⌘↑ · Windows Ctrl+Alt+Shift+↑"/>
+        <bt:String id="D.StretchBottom" DefaultValue="Move each shape's bottom edge to the first-selected shape's bottom edge. Mac ⌃⇧⌘↓ · Windows Ctrl+Alt+Shift+↓"/>
+        <bt:String id="D.StretchMenu" DefaultValue="Move one edge of each shape to the first-selected shape's edge."/>
+        <bt:String id="D.SwapPositions" DefaultValue="Swap the positions of two selected shapes. Mac ⌃3 · Windows Alt+Shift+S"/>
+        <bt:String id="D.SelectSimilar" DefaultValue="Select all shapes on the slide of the same type and fill as the selection. Mac ⌃S · Windows Ctrl+Alt+Shift+S"/>
+        <bt:String id="D.CopyPosition" DefaultValue="Remember the position of the selected shape(s). Mac ⌃1 · Windows Ctrl+1"/>
+        <bt:String id="D.PastePosition" DefaultValue="Move the selected shape(s) to the copied position. Same count: one-to-one in selection order. Mac ⌃2 · Windows Ctrl+2"/>
+        <bt:String id="D.PositionMenu" DefaultValue="Copy a shape's position and paste it onto other shapes."/>
+        <bt:String id="D.GroupRows" DefaultValue="Group the selection into rows: shapes whose tops, middles or bottoms line up."/>
+        <bt:String id="D.GroupColumns" DefaultValue="Group the selection into columns: shapes whose lefts, centres or rights line up."/>
+        <bt:String id="D.GroupMenu" DefaultValue="Group the selection into rows or columns."/>
+        <bt:String id="D.InsertTextbox" DefaultValue="Insert a standard text box: no margins, wraps text, grows to fit. Mac ⌃Q · Windows Alt+Q"/>
+        <bt:String id="D.StickyNote" DefaultValue="Add a yellow sticky note for ideas and comments. Mac ⌘0 · Windows Ctrl+0"/>
+        <bt:String id="D.InsertLegend" DefaultValue="Insert a legend entry (colour square + label). Uses the selected shape's fill colour; stacks under earlier entries. Mac ⌃⌘L · Windows Ctrl+Alt+L"/>
+        <bt:String id="D.InsertFootnote" DefaultValue="Put the next footnote number after the word at the cursor and add the footnote line at the bottom of the slide. Mac ⌃⇧F · Windows Ctrl+Alt+F"/>
+        <bt:String id="D.InsertSource" DefaultValue="Add a 'Source:' line at the bottom left, or select the one already there. Mac ⌃⌘S · Windows Ctrl+Alt+S"/>
+        <bt:String id="D.InsertSticker" DefaultValue="Add a 'PRELIMINARY' sticker top right. With a sticker selected: cycle Draft, Confidential, For discussion, Illustrative, Backup. Mac ⌃⌘K · Windows Ctrl+Alt+K"/>
+        <bt:String id="D.ElementsMenu" DefaultValue="Legend, footnote, source and sticker."/>
+        <bt:String id="D.IncreaseMargin" DefaultValue="Add 0.1 cm to all four text margins of the selected text boxes. Mac ⌃⌘0 · Windows Alt+Shift+0"/>
+        <bt:String id="D.DecreaseMargin" DefaultValue="Take 0.1 cm off all four text margins (down to zero). Mac ⌃⌘9 · Windows Alt+Shift+-"/>
+        <bt:String id="D.MarginMenu" DefaultValue="Increase or decrease text margins by 0.1 cm."/>
+        <bt:String id="D.AutofitOn" DefaultValue="Resize shape to fit text. Mac ⌘8 · Windows Ctrl+8"/>
+        <bt:String id="D.AutofitOff" DefaultValue="Stop resizing shape to fit text. Mac ⇧⌘8 · Windows Ctrl+Shift+8"/>
+        <bt:String id="D.WrapOn" DefaultValue="Wrap text in shape. Mac ⌘7 · Windows Ctrl+7"/>
+        <bt:String id="D.WrapOff" DefaultValue="Don't wrap text in shape. Mac ⇧⌘7 · Windows Ctrl+Shift+7"/>
+        <bt:String id="D.FitMenu" DefaultValue="Resize shape to fit text, and word wrap."/>
+        <bt:String id="D.SplitTextbox" DefaultValue="Split the selected text box into one text box per paragraph. Mac ⌃⌘J · Windows Ctrl+Alt+J"/>
+        <bt:String id="D.SwapContrast" DefaultValue="Switch dark text to white and light text to black. Mac ⇧⌘O · Windows Alt+Shift+O"/>
+        <bt:String id="D.ConvertToDots" DefaultValue="Replace the text of the selected text boxes (or the selected text) with '...'."/>
+        <bt:String id="D.ShapeAction" DefaultValue="Straighten the selected lines (snap to horizontal or vertical). Mac ⌃T · Windows Ctrl+T"/>
+        <bt:String id="D.DeleteStickies" DefaultValue="Delete every sticky note this add-in created, on all slides. Mac ⌃⇧0 · Windows Ctrl+Alt+Shift+0"/>
+        <bt:String id="D.TogglePlaceholders" DefaultValue="Hide empty placeholders (title, subtitle...) on all slides; press again to show them. Mac ⌃⌘P · Windows Ctrl+Alt+Shift+P"/>
+        <bt:String id="D.DeleteObjects" DefaultValue="Delete the selected object and every identical copy (same type, position, size and text) on other slides. Mac ⌃⌘O · Windows Ctrl+Alt+Shift+O"/>
+        <bt:String id="D.CleanMenu" DefaultValue="Delete stickies, toggle empty placeholders, delete repeated objects."/>
+        <bt:String id="D.ShowPanel" DefaultValue="Open the panel with every shortcut and the settings. Mac ⌃⌘I · Windows Ctrl+Alt+Q"/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+  <ExtendedOverrides Url="{{BASE_URL}}shortcuts.json"></ExtendedOverrides>
+</OfficeApp>

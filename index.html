@@ -21,13 +21,51 @@
     th:first-child { text-align: left; padding-left: 0; }
     kbd { font: 13px ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--kbd); border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:1px 5px; }
     p.note { color: var(--muted); font-size: 13px; }
+    .install { border: 1px solid var(--line); border-radius: 10px; padding: 4px 20px 8px; margin: 0 0 8px; }
+    .install ol { padding-left: 20px; } .install li { margin: 6px 0; }
+    .cmd { display: flex; gap: 8px; align-items: stretch; margin: 8px 0 4px; }
+    .cmd code { flex: 1; font: 13px ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--kbd); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; overflow-x: auto; white-space: nowrap; }
+    .note code { font: 12px ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--kbd); padding: 1px 4px; border-radius: 4px; }
+    button[data-copy] { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--bg); color: var(--accent); border-radius: 6px; padding: 0 12px; cursor: pointer; }
+    button.small { padding: 1px 8px; font-size: 12px; }
+    .install h3 { font-size: 15px; margin: 18px 0 2px; }
+    .install .hint { color: var(--muted); font-size: 13px; margin-left: 8px; }
+    .install code { font: 13px ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    button.primary { font: inherit; font-weight: 600; color: #fff; background: var(--accent); border: 0; border-radius: 7px; padding: 6px 14px; cursor: pointer; }
+    h2.sheet-title { font-size: 20px; text-transform: none; letter-spacing: -0.01em; color: var(--fg); margin: 32px 0 0; }
   </style>
   <script src="actions.js"></script>
 </head>
 <body>
 <main>
   <h1><img src="icons/logo-64.png" alt="" />Deck Shortcuts</h1>
-  <p class="lead">Keyboard shortcuts for PowerPoint, on the same keys as Formato's published list (not affiliated with Formato). This site hosts the add-in. You don't use it in the browser: install it with the Mac installer, then find it on PowerPoint's <b>Shortcuts</b> tab.</p>
+  <p class="lead">Keyboard shortcuts for PowerPoint for Mac, on the same keys as Formato's published list (not affiliated with Formato): align, distribute, resize, insert elements, text tools and more.</p>
+
+  <section class="install">
+    <h2>Install on your Mac</h2>
+    <p>You need <b>PowerPoint for Mac 16.105.2 or later</b> (PowerPoint → About PowerPoint). Pick one way:</p>
+
+    <h3>With Finder (no Terminal)</h3>
+    <ol>
+      <li><button type="button" class="primary" id="download-manifest">Download add-in file</button>
+        <span class="hint">saves <code>deck-shortcuts.xml</code> to your Downloads folder</span></li>
+      <li>In Finder, choose <b>Go → Go to Folder…</b> (<kbd>⇧⌘G</kbd>), paste this and press Return:
+        <div class="cmd"><code id="wef-path">~/Library/Containers/com.microsoft.Powerpoint/Data/Documents</code><button type="button" data-copy="wef-path">Copy</button></div>
+        If there's no folder called <b>wef</b> in it, create one (<b>File → New Folder</b>, name it <code>wef</code>).</li>
+      <li>Drag <code>deck-shortcuts.xml</code> from Downloads into the <b>wef</b> folder.</li>
+      <li>Quit PowerPoint (⌘Q) and reopen it. Open a presentation, then choose <b>Home → Add-ins → Deck Shortcuts</b>.</li>
+    </ol>
+
+    <h3>With Terminal (one line)</h3>
+    <p>Paste this into Terminal and press Return, then do step 4 above:</p>
+    <div class="cmd"><code id="install-cmd"></code><button type="button" data-copy="install-cmd">Copy</button></div>
+
+    <p class="note">Either way, one small file (the add-in's manifest) goes into PowerPoint's add-in folder; nothing else on your Mac changes. Updates published on this site reach you automatically.
+      Press <kbd>⌃⌘I</kbd> in PowerPoint for the shortcut list.
+      To remove it, delete <code>deck-shortcuts.xml</code> from the <b>wef</b> folder, or run <code id="uninstall-cmd"></code> <button type="button" class="small" data-copy="uninstall-cmd">Copy</button></p>
+  </section>
+
+  <h2 class="sheet-title">The shortcuts</h2>
   <div id="sheet"></div>
   <p class="note">“First selected” rule: with several shapes selected, the first one you click stays put and the others line up to it. With one shape selected, it lines up to the slide. You can switch to PowerPoint's own rule (outermost edge) in the add-in's panel.</p>
 </main>
@@ -43,6 +81,35 @@
       return "<h2>" + title + "</h2><table><tr><th></th><th>Mac</th><th>Windows</th></tr>" + rows + "</table>";
     }).join("") + "<p class='note'>† Formato has this on its toolbar only on Windows; the Windows key is this add-in's own.</p>";
     document.getElementById("sheet").innerHTML = html;
+
+    // The install command points at this site, wherever it's hosted.
+    var base = location.href.split("#")[0].split("?")[0].replace(/index\.html$/, "");
+    if (!/\/$/.test(base)) base += "/";
+    document.getElementById("install-cmd").textContent = "curl -fsSL " + base + "install.sh | bash -s -- " + base;
+    document.getElementById("uninstall-cmd").textContent = "curl -fsSL " + base + "uninstall.sh | bash";
+    // The manifest with this site's address filled in, built in the browser.
+    document.getElementById("download-manifest").addEventListener("click", function () {
+      var btn = this;
+      fetch(base + "manifest.template.xml", { cache: "no-store" }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.text();
+      }).then(function (xml) {
+        var blob = new Blob([xml.split("{{BASE_URL}}").join(base)], { type: "application/xml" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "deck-shortcuts.xml";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+        btn.textContent = "Downloaded ✓";
+      }).catch(function () { btn.textContent = "Download failed — reload and try again"; });
+    });
+    document.querySelectorAll("button[data-copy]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var text = document.getElementById(b.dataset.copy).textContent;
+        var done = function () { var t = b.textContent; b.textContent = "Copied"; setTimeout(function () { b.textContent = t; }, 1500); };
+        if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {});
+      });
+    });
   })();
 </script>
 </body>
