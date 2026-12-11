@@ -395,8 +395,8 @@
     {
       "action": "DecreaseMargin",
       "key": {
-        "default": "Alt+Shift+-",
-        "windows": "Alt+Shift+-",
+        "default": "Alt+Shift+9",
+        "windows": "Alt+Shift+9",
         "mac": "Ctrl+Command+9"
       }
     },

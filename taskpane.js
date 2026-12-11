@@ -159,7 +159,8 @@
   }
 
   var NO_CHECK = "This PowerPoint doesn't let add-ins read their keyboard shortcuts " +
-    "(KeyboardShortcuts 1.1 isn't available), so the key check can't run here. The shortcuts themselves still work.";
+    "(KeyboardShortcuts 1.1 isn't available), so the key check can't run here. " +
+    "If keys don't fire, see Troubleshooting in the README (Office's add-in log shows why).";
 
   function showReport(lines, status) {
     var ta = $("keys-report");
@@ -177,7 +178,7 @@
   // Reads PowerPoint's key list and which keys clash; changes nothing.
   function checkKeys() {
     if (!canCheckKeys()) {
-      showReport([header(), NO_CHECK], { text: "The key check can't run in this PowerPoint; your shortcuts still work.", level: "warn" });
+      showReport([header(), NO_CHECK], { text: "The key check can't run in this PowerPoint.", level: "warn" });
       return Promise.resolve();
     }
     var btn = $("check-keys");
@@ -232,7 +233,7 @@
   function resetKeys() {
     if (!canCheckKeys() || !Office.actions.replaceShortcuts) {
       showReport([header(), NO_CHECK, "Reset isn't needed: without this feature PowerPoint can't store personal key choices either."],
-        { text: "Nothing to reset in this PowerPoint; your shortcuts use the add-in's keys.", level: "ok" });
+        { text: "Nothing to reset in this PowerPoint.", level: "ok" });
       return Promise.resolve();
     }
     var btn = $("reset-keys");
